@@ -201,6 +201,7 @@ Crusader: Definitive Edition installed for the comparison. The tools look for bo
 | `tools/` | Analysis pipeline, patch builder and a harness that drives an engine DLL without the game (Python 3 + `capstone`, `numpy`) |
 | `maps/` | The sample map |
 | `docs/` | [Technical notes](docs/TECHNICAL.md) and the pictures of this page |
+| `LICENSE` | The MIT License, see [License](#license) |
 
 No game code and no game assets are part of this repository. The test engines that the tools write to `test/` are
 copies of the game's own DLL and are deliberately not committed.
@@ -219,6 +220,16 @@ copies of the game's own DLL and are deliberately not committed.
   when it was picked in "load game" or in the editor.
 
 The full list, with what is known about each point, is in [docs/TECHNICAL.md](docs/TECHNICAL.md#not-done-yet--known-limits).
+
+## License
+
+The code, the documentation and the sample map of this repository are released under the [MIT License](LICENSE).
+
+- `Adler32Combine` in `mod/src/PngStream.cs` is ported from zlib and stays under the zlib licence; its notice is in
+  the file.
+- The licence does not cover the game. The pictures in `docs/images/`, the full-size picture and the tiles of its
+  viewer show graphics of Stronghold: Definitive Edition, which belong to their owner; they are here for illustration
+  only.
 
 ## Disclaimer and credits
 

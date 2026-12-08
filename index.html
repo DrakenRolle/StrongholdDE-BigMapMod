@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BigMapMod – a 1200 × 1200 Stronghold map at full size</title>
+<meta name="description" content="A 1200 × 1200 map of Stronghold: Definitive Edition, exported by BigMapMod as one picture of 38,976 × 19,873 pixels. Zoom in down to single pixels.">
+<style>
+  html, body { margin: 0; height: 100%; background: #000; color: #ddd; font: 14px/1.4 system-ui, "Segoe UI", sans-serif; }
+  #view { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
+  #bar { position: absolute; left: 0; right: 0; bottom: 0; padding: 7px 12px; background: rgba(0, 0, 0, .65); z-index: 5; }
+  #bar a { color: #9cf; }
+  #msg { position: absolute; left: 0; right: 0; top: 40%; text-align: center; z-index: 4; }
+  noscript { display: block; padding: 2em; }
+</style>
+</head>
+<body>
+<div id="view"></div>
+<div id="msg">Loading the map picture …</div>
+<div id="bar">
+  A 1200 × 1200 map of Stronghold: Definitive Edition, exported by
+  <a href="https://github.com/DrakenRolle/StrongholdDE-BigMapMod">BigMapMod</a> as one picture of
+  38,976 × 19,873 pixels. Zoom with the mouse wheel, drag to move.
+  <a href="https://github.com/DrakenRolle/StrongholdDE-BigMapMod/releases/tag/sample-map-image">Original PNG (1.37 GB)</a>
+</div>
+<noscript>This viewer needs JavaScript. The picture is also in the
+  <a href="https://github.com/DrakenRolle/StrongholdDE-BigMapMod">repository</a>.</noscript>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/openseadragon/4.1.0/openseadragon.min.js"></script>
+<script>
+  var msg = document.getElementById("msg");
+  if (!window.OpenSeadragon) {
+    msg.textContent = "The viewer library could not be loaded.";
+  } else {
+    var viewer = OpenSeadragon({
+      id: "view",
+      prefixUrl: "https://cdnjs.cloudflare.com/ajax/libs/openseadragon/4.1.0/images/",
+      tileSources: "map.dzi",
+      showNavigator: true,
+      navigatorPosition: "TOP_RIGHT",
+      maxZoomPixelRatio: 2,
+      visibilityRatio: 0.5,
+      animationTime: 0.6,
+      zoomPerScroll: 1.5
+    });
+    viewer.addHandler("open", function () { msg.style.display = "none"; });
+    viewer.addHandler("open-failed", function () { msg.textContent = "The map picture could not be loaded."; });
+  }
+</script>
+</body>
+</html>

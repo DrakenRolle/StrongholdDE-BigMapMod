@@ -1,0 +1,47 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Console test: the C# patcher must produce exactly the bytes of tools/build_patch.py -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <!-- PerfLog.cs: only its game-free report part (the game part needs Unity and the game) -->
+    <DefineConstants>$(DefineConstants);PERFLOG_TEST</DefineConstants>
+  </PropertyGroup>
+  <PropertyGroup>
+    <!-- FarFreeze.cs: only its engine hook part (the switch needs Unity and the game) -->
+    <DefineConstants>$(DefineConstants);FARFREEZE_TEST</DefineConstants>
+    <!-- RowGroups.cs: only its game-free part (RowGrouper, RowGroupSwitch) -->
+    <DefineConstants>$(DefineConstants);ROWGROUPS_TEST</DefineConstants>
+    <!-- RadarBytes (TileScan.cs) compares 8 bytes at a time; MapImagePlan.cs: pointer copies of the GPU read-back -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="..\src\EnginePatcher.cs" />
+    <Compile Include="..\src\RowHook.cs" />
+    <Compile Include="..\src\PaintHook.cs" />
+    <Compile Include="PictureTest.cs" />
+    <Compile Include="..\src\PictureHook.cs" />
+    <Compile Include="PicturePolicyTest.cs" />
+    <Compile Include="..\src\PicturePolicy.cs" />
+    <Compile Include="LimitTest.cs" />
+    <Compile Include="..\src\LimitHook.cs" />
+    <Compile Include="TileScanTest.cs" />
+    <Compile Include="..\src\TileScan.cs" />
+    <Compile Include="ViewFilterTest.cs" />
+    <Compile Include="ReviewAttackTest.cs" />
+    <Compile Include="PerfLogTest.cs" />
+    <Compile Include="PerfLogAttack.cs" />
+    <Compile Include="..\src\PerfLog.cs" />
+    <Compile Include="FarFreezeTest.cs" />
+    <Compile Include="..\src\FarFreeze.cs" />
+    <Compile Include="BudgetTest.cs" />
+    <Compile Include="RowGroupsTest.cs" />
+    <Compile Include="..\src\RowGroups.cs" />
+    <Compile Include="MapImageTest.cs" />
+    <Compile Include="..\src\MapImagePlan.cs" />
+    <Compile Include="..\src\PngStream.cs" />
+  </ItemGroup>
+</Project>

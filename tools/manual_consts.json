@@ -1,0 +1,1024 @@
+[
+  {
+    "rva": "0x91e5c",
+    "kind": "imm",
+    "formula": [
+      0,
+      2,
+      0,
+      0,
+      0
+    ],
+    "why": "mov edx, 0x190 in 0x91e40: 'everything dirty' sets the row range of the terrain update (0x2fbc0 reads it from 0x270c34c/0x270c350) to 0..N. Left at 400, rows above 400 of a bigger map are never recalculated: uniform ground, no path finding. Found by write-watch on the image layer, 2026-12-03."
+  },
+  {
+    "rva": "0x97463",
+    "kind": "imm",
+    "formula": [
+      0,
+      1,
+      25,
+      0,
+      0
+    ],
+    "why": "flood fill queue limit of half the tile count (40200 = T/2; Crusader has 160400 = T(800)/2). The pointers into the queue next to it already move with T, so with 40200 the loop reads unused entries on big maps. Found 2026-12-03."
+  },
+  {
+    "rva": "0x97c7d",
+    "kind": "imm",
+    "formula": [
+      0,
+      1,
+      25,
+      0,
+      0
+    ],
+    "why": "flood fill queue limit of half the tile count (40200 = T/2; Crusader has 160400 = T(800)/2). The pointers into the queue next to it already move with T, so with 40200 the loop reads unused entries on big maps. Found 2026-12-03."
+  },
+  {
+    "rva": "0x97c94",
+    "kind": "imm",
+    "formula": [
+      0,
+      -1,
+      -25,
+      0,
+      0
+    ],
+    "why": "flood fill queue limit of half the tile count (40200 = T/2; Crusader has 160400 = T(800)/2). The pointers into the queue next to it already move with T, so with 40200 the loop reads unused entries on big maps. Found 2026-12-03."
+  },
+  {
+    "rva": "0x44c9a",
+    "kind": "imm",
+    "formula": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "div": 8,
+    "why": "loop count T/8 (10050; Crusader 40100) of a loop over all tiles, 8 per round (0x44c90). Left at 10050 only the first 80400 tiles of a big map are processed. Found 2026-12-03."
+  },
+  {
+    "rva": "0xae003",
+    "kind": "imm",
+    "formula": null,
+    "why": "threshold 200 of the ladder that sets how fast plants spread from the number of plants (0xadfe0: 10, 100, 200, 300, 400, 600, 800 ... 1800). A plant count, not a map size: Crusader's ladder is about twice as high because its plant limit is, which made four of the steps look like N/2 multiples and left the ladder out of order on big maps (1200: 10, 100, 600, 300, 1200, 1800, 2400, 1000 ...). The steps follow the plant limit instead (tools/limits.json). Found 2026-12-05."
+  },
+  {
+    "rva": "0xae029",
+    "kind": "imm",
+    "formula": null,
+    "why": "threshold 400 of the ladder that sets how fast plants spread from the number of plants (0xadfe0: 10, 100, 200, 300, 400, 600, 800 ... 1800). A plant count, not a map size: Crusader's ladder is about twice as high because its plant limit is, which made four of the steps look like N/2 multiples and left the ladder out of order on big maps (1200: 10, 100, 600, 300, 1200, 1800, 2400, 1000 ...). The steps follow the plant limit instead (tools/limits.json). Found 2026-12-05."
+  },
+  {
+    "rva": "0xae03c",
+    "kind": "imm",
+    "formula": null,
+    "why": "threshold 600 of the ladder that sets how fast plants spread from the number of plants (0xadfe0: 10, 100, 200, 300, 400, 600, 800 ... 1800). A plant count, not a map size: Crusader's ladder is about twice as high because its plant limit is, which made four of the steps look like N/2 multiples and left the ladder out of order on big maps (1200: 10, 100, 600, 300, 1200, 1800, 2400, 1000 ...). The steps follow the plant limit instead (tools/limits.json). Found 2026-12-05."
+  },
+  {
+    "rva": "0xae04f",
+    "kind": "imm",
+    "formula": null,
+    "why": "threshold 800 of the ladder that sets how fast plants spread from the number of plants (0xadfe0: 10, 100, 200, 300, 400, 600, 800 ... 1800). A plant count, not a map size: Crusader's ladder is about twice as high because its plant limit is, which made four of the steps look like N/2 multiples and left the ladder out of order on big maps (1200: 10, 100, 600, 300, 1200, 1800, 2400, 1000 ...). The steps follow the plant limit instead (tools/limits.json). Found 2026-12-05."
+  },
+  {
+    "rva": "0xc6a65",
+    "kind": "disp",
+    "formula": [
+      0,
+      -32,
+      0,
+      0,
+      -28
+    ],
+    "why": "fn 0xc6a10 (decay of the AI block map 0x1fde480: (N/10)^2 blocks of 160 bytes, a row of blocks = 16N bytes) runs over 8 rows per round with displacements k*0x1900 + c from a pointer into the block map: row offsets, i.e. map constants 16N*k + c. The finder took rows 1..6 for fields of the map object (rel-ptr-inferred, base 0x2254c00). In the engines built before 2026-12-06 the c = 0 field of every row was right, the c != 0 fields of row -1 and of rows 3..6 were not, and the lea at 0xc6a2b, the round count (r8d = N/80) and the step (128N) stayed at 400. Proven by execution (r2_sites: register = block map, not the map object). 2026-12-06"
+  },
+  {
+    "rva": "0xc6a6c",
+    "kind": "disp",
+    "formula": [
+      0,
+      -32,
+      0,
+      0,
+      32
+    ],
+    "why": "fn 0xc6a10 (decay of the AI block map 0x1fde480: (N/10)^2 blocks of 160 bytes, a row of blocks = 16N bytes) runs over 8 rows per round with displacements k*0x1900 + c from a pointer into the block map: row offsets, i.e. map constants 16N*k + c. The finder took rows 1..6 for fields of the map object (rel-ptr-inferred, base 0x2254c00). In the engines built before 2026-12-06 the c = 0 field of every row was right, the c != 0 fields of row -1 and of rows 3..6 were not, and the lea at 0xc6a2b, the round count (r8d = N/80) and the step (128N) stayed at 400. Proven by execution (r2_sites: register = block map, not the map object). 2026-12-06"
+  },
+  {
+    "rva": "0xc6a72",
+    "kind": "disp",
+    "formula": [
+      0,
+      -32,
+      0,
+      0,
+      0
+    ],
+    "why": "fn 0xc6a10 (decay of the AI block map 0x1fde480: (N/10)^2 blocks of 160 bytes, a row of blocks = 16N bytes) runs over 8 rows per round with displacements k*0x1900 + c from a pointer into the block map: row offsets, i.e. map constants 16N*k + c. The finder took rows 1..6 for fields of the map object (rel-ptr-inferred, base 0x2254c00). In the engines built before 2026-12-06 the c = 0 field of every row was right, the c != 0 fields of row -1 and of rows 3..6 were not, and the lea at 0xc6a2b, the round count (r8d = N/80) and the step (128N) stayed at 400. Proven by execution (r2_sites: register = block map, not the map object). 2026-12-06"
+  },
+  {
+    "rva": "0xc6a7e",
+    "kind": "disp",
+    "formula": [
+      0,
+      -32,
+      0,
+      0,
+      16
+    ],
+    "why": "fn 0xc6a10 (decay of the AI block map 0x1fde480: (N/10)^2 blocks of 160 bytes, a row of blocks = 16N bytes) runs over 8 rows per round with displacements k*0x1900 + c from a pointer into the block map: row offsets, i.e. map constants 16N*k + c. The finder took rows 1..6 for fields of the map object (rel-ptr-inferred, base 0x2254c00). In the engines built before 2026-12-06 the c = 0 field of every row was right, the c != 0 fields of row -1 and of rows 3..6 were not, and the lea at 0xc6a2b, the round count (r8d = N/80) and the step (128N) stayed at 400. Proven by execution (r2_sites: register = block map, not the map object). 2026-12-06"
+  },
+  {
+    "rva": "0xc6a8a",
+    "kind": "disp",
+    "formula": [
+      0,
+      -32,
+      0,
+      0,
+      32
+    ],
+    "why": "fn 0xc6a10 (decay of the AI block map 0x1fde480: (N/10)^2 blocks of 160 bytes, a row of blocks = 16N bytes) runs over 8 rows per round with displacements k*0x1900 + c from a pointer into the block map: row offsets, i.e. map constants 16N*k + c. The finder took rows 1..6 for fields of the map object (rel-ptr-inferred, base 0x2254c00). In the engines built before 2026-12-06 the c = 0 field of every row was right, the c != 0 fields of row -1 and of rows 3..6 were not, and the lea at 0xc6a2b, the round count (r8d = N/80) and the step (128N) stayed at 400. Proven by execution (r2_sites: register = block map, not the map object). 2026-12-06"
+  },
+  {
+    "rva": "0xc6a90",
+    "kind": "disp",
+    "formula": [
+      0,
+      -32,
+      0,
+      0,
+      8
+    ],
+    "why": "fn 0xc6a10 (decay of the AI block map 0x1fde480: (N/10)^2 blocks of 160 bytes, a row of blocks = 16N bytes) runs over 8 rows per round with displacements k*0x1900 + c from a pointer into the block map: row offsets, i.e. map constants 16N*k + c. The finder took rows 1..6 for fields of the map object (rel-ptr-inferred, base 0x2254c00). In the engines built before 2026-12-06 the c = 0 field of every row was right, the c != 0 fields of row -1 and of rows 3..6 were not, and the lea at 0xc6a2b, the round count (r8d = N/80) and the step (128N) stayed at 400. Proven by execution (r2_sites: register = block map, not the map object). 2026-12-06"
+  },
+  {
+    "rva": "0xc6a9c",
+    "kind": "disp",
+    "formula": [
+      0,
+      -32,
+      0,
+      0,
+      -64
+    ],
+    "why": "fn 0xc6a10 (decay of the AI block map 0x1fde480: (N/10)^2 blocks of 160 bytes, a row of blocks = 16N bytes) runs over 8 rows per round with displacements k*0x1900 + c from a pointer into the block map: row offsets, i.e. map constants 16N*k + c. The finder took rows 1..6 for fields of the map object (rel-ptr-inferred, base 0x2254c00). In the engines built before 2026-12-06 the c = 0 field of every row was right, the c != 0 fields of row -1 and of rows 3..6 were not, and the lea at 0xc6a2b, the round count (r8d = N/80) and the step (128N) stayed at 400. Proven by execution (r2_sites: register = block map, not the map object). 2026-12-06"
+  },
+  {
+    "rva": "0xc6aa5",
+    "kind": "disp",
+    "formula": [
+      0,
+      -32,
+      0,
+      0,
+      16
+    ],
+    "why": "fn 0xc6a10 (decay of the AI block map 0x1fde480: (N/10)^2 blocks of 160 bytes, a row of blocks = 16N bytes) runs over 8 rows per round with displacements k*0x1900 + c from a pointer into the block map: row offsets, i.e. map constants 16N*k + c. The finder took rows 1..6 for fields of the map object (rel-ptr-inferred, base 0x2254c00). In the engines built before 2026-12-06 the c = 0 field of every row was right, the c != 0 fields of row -1 and of rows 3..6 were not, and the lea at 0xc6a2b, the round count (r8d = N/80) and the step (128N) stayed at 400. Proven by execution (r2_sites: register = block map, not the map object). 2026-12-06"
+  },
+  {
+    "rva": "0xc6ab4",
+    "kind": "disp",
+    "formula": [
+      0,
+      -32,
+      0,
+      0,
+      12
+    ],
+    "why": "fn 0xc6a10 (decay of the AI block map 0x1fde480: (N/10)^2 blocks of 160 bytes, a row of blocks = 16N bytes) runs over 8 rows per round with displacements k*0x1900 + c from a pointer into the block map: row offsets, i.e. map constants 16N*k + c. The finder took rows 1..6 for fields of the map object (rel-ptr-inferred, base 0x2254c00). In the engines built before 2026-12-06 the c = 0 field of every row was right, the c != 0 fields of row -1 and of rows 3..6 were not, and the lea at 0xc6a2b, the round count (r8d = N/80) and the step (128N) stayed at 400. Proven by execution (r2_sites: register = block map, not the map object). 2026-12-06"
+  },
+  {
+    "rva": "0xc6abf",
+    "kind": "disp",
+    "formula": [
+      0,
+      -32,
+      0,
+      0,
+      16
+    ],
+    "why": "fn 0xc6a10 (decay of the AI block map 0x1fde480: (N/10)^2 blocks of 160 bytes, a row of blocks = 16N bytes) runs over 8 rows per round with displacements k*0x1900 + c from a pointer into the block map: row offsets, i.e. map constants 16N*k + c. The finder took rows 1..6 for fields of the map object (rel-ptr-inferred, base 0x2254c00). In the engines built before 2026-12-06 the c = 0 field of every row was right, the c != 0 fields of row -1 and of rows 3..6 were not, and the lea at 0xc6a2b, the round count (r8d = N/80) and the step (128N) stayed at 400. Proven by execution (r2_sites: register = block map, not the map object). 2026-12-06"
+  },
+  {
+    "rva": "0xc6b10",
+    "kind": "disp",
+    "formula": [
+      0,
+      32,
+      0,
+      0,
+      -28
+    ],
+    "why": "fn 0xc6a10 (decay of the AI block map 0x1fde480: (N/10)^2 blocks of 160 bytes, a row of blocks = 16N bytes) runs over 8 rows per round with displacements k*0x1900 + c from a pointer into the block map: row offsets, i.e. map constants 16N*k + c. The finder took rows 1..6 for fields of the map object (rel-ptr-inferred, base 0x2254c00). In the engines built before 2026-12-06 the c = 0 field of every row was right, the c != 0 fields of row -1 and of rows 3..6 were not, and the lea at 0xc6a2b, the round count (r8d = N/80) and the step (128N) stayed at 400. Proven by execution (r2_sites: register = block map, not the map object). 2026-12-06"
+  },
+  {
+    "rva": "0xc6b17",
+    "kind": "disp",
+    "formula": [
+      0,
+      32,
+      0,
+      0,
+      32
+    ],
+    "why": "fn 0xc6a10 (decay of the AI block map 0x1fde480: (N/10)^2 blocks of 160 bytes, a row of blocks = 16N bytes) runs over 8 rows per round with displacements k*0x1900 + c from a pointer into the block map: row offsets, i.e. map constants 16N*k + c. The finder took rows 1..6 for fields of the map object (rel-ptr-inferred, base 0x2254c00). In the engines built before 2026-12-06 the c = 0 field of every row was right, the c != 0 fields of row -1 and of rows 3..6 were not, and the lea at 0xc6a2b, the round count (r8d = N/80) and the step (128N) stayed at 400. Proven by execution (r2_sites: register = block map, not the map object). 2026-12-06"
+  },
+  {
+    "rva": "0xc6b1d",
+    "kind": "disp",
+    "formula": [
+      0,
+      32,
+      0,
+      0,
+      0
+    ],
+    "why": "fn 0xc6a10 (decay of the AI block map 0x1fde480: (N/10)^2 blocks of 160 bytes, a row of blocks = 16N bytes) runs over 8 rows per round with displacements k*0x1900 + c from a pointer into the block map: row offsets, i.e. map constants 16N*k + c. The finder took rows 1..6 for fields of the map object (rel-ptr-inferred, base 0x2254c00). In the engines built before 2026-12-06 the c = 0 field of every row was right, the c != 0 fields of row -1 and of rows 3..6 were not, and the lea at 0xc6a2b, the round count (r8d = N/80) and the step (128N) stayed at 400. Proven by execution (r2_sites: register = block map, not the map object). 2026-12-06"
+  },
+  {
+    "rva": "0xc6b29",
+    "kind": "disp",
+    "formula": [
+      0,
+      32,
+      0,
+      0,
+      16
+    ],
+    "why": "fn 0xc6a10 (decay of the AI block map 0x1fde480: (N/10)^2 blocks of 160 bytes, a row of blocks = 16N bytes) runs over 8 rows per round with displacements k*0x1900 + c from a pointer into the block map: row offsets, i.e. map constants 16N*k + c. The finder took rows 1..6 for fields of the map object (rel-ptr-inferred, base 0x2254c00). In the engines built before 2026-12-06 the c = 0 field of every row was right, the c != 0 fields of row -1 and of rows 3..6 were not, and the lea at 0xc6a2b, the round count (r8d = N/80) and the step (128N) stayed at 400. Proven by execution (r2_sites: register = block map, not the map object). 2026-12-06"
+  },
+  {
+    "rva": "0xc6b35",
+    "kind": "disp",
+    "formula": [
+      0,
+      32,
+      0,
+      0,
+      32
+    ],
+    "why": "fn 0xc6a10 (decay of the AI block map 0x1fde480: (N/10)^2 blocks of 160 bytes, a row of blocks = 16N bytes) runs over 8 rows per round with displacements k*0x1900 + c from a pointer into the block map: row offsets, i.e. map constants 16N*k + c. The finder took rows 1..6 for fields of the map object (rel-ptr-inferred, base 0x2254c00). In the engines built before 2026-12-06 the c = 0 field of every row was right, the c != 0 fields of row -1 and of rows 3..6 were not, and the lea at 0xc6a2b, the round count (r8d = N/80) and the step (128N) stayed at 400. Proven by execution (r2_sites: register = block map, not the map object). 2026-12-06"
+  },
+  {
+    "rva": "0xc6b3b",
+    "kind": "disp",
+    "formula": [
+      0,
+      32,
+      0,
+      0,
+      8
+    ],
+    "why": "fn 0xc6a10 (decay of the AI block map 0x1fde480: (N/10)^2 blocks of 160 bytes, a row of blocks = 16N bytes) runs over 8 rows per round with displacements k*0x1900 + c from a pointer into the block map: row offsets, i.e. map constants 16N*k + c. The finder took rows 1..6 for fields of the map object (rel-ptr-inferred, base 0x2254c00). In the engines built before 2026-12-06 the c = 0 field of every row was right, the c != 0 fields of row -1 and of rows 3..6 were not, and the lea at 0xc6a2b, the round count (r8d = N/80) and the step (128N) stayed at 400. Proven by execution (r2_sites: register = block map, not the map object). 2026-12-06"
+  },
+  {
+    "rva": "0xc6b47",
+    "kind": "disp",
+    "formula": [
+      0,
+      32,
+      0,
+      0,
+      -64
+    ],
+    "why": "fn 0xc6a10 (decay of the AI block map 0x1fde480: (N/10)^2 blocks of 160 bytes, a row of blocks = 16N bytes) runs over 8 rows per round with displacements k*0x1900 + c from a pointer into the block map: row offsets, i.e. map constants 16N*k + c. The finder took rows 1..6 for fields of the map object (rel-ptr-inferred, base 0x2254c00). In the engines built before 2026-12-06 the c = 0 field of every row was right, the c != 0 fields of row -1 and of rows 3..6 were not, and the lea at 0xc6a2b, the round count (r8d = N/80) and the step (128N) stayed at 400. Proven by execution (r2_sites: register = block map, not the map object). 2026-12-06"
+  },
+  {
+    "rva": "0xc6b50",
+    "kind": "disp",
+    "formula": [
+      0,
+      32,
+      0,
+      0,
+      16
+    ],
+    "why": "fn 0xc6a10 (decay of the AI block map 0x1fde480: (N/10)^2 blocks of 160 bytes, a row of blocks = 16N bytes) runs over 8 rows per round with displacements k*0x1900 + c from a pointer into the block map: row offsets, i.e. map constants 16N*k + c. The finder took rows 1..6 for fields of the map object (rel-ptr-inferred, base 0x2254c00). In the engines built before 2026-12-06 the c = 0 field of every row was right, the c != 0 fields of row -1 and of rows 3..6 were not, and the lea at 0xc6a2b, the round count (r8d = N/80) and the step (128N) stayed at 400. Proven by execution (r2_sites: register = block map, not the map object). 2026-12-06"
+  },
+  {
+    "rva": "0xc6b5f",
+    "kind": "disp",
+    "formula": [
+      0,
+      32,
+      0,
+      0,
+      12
+    ],
+    "why": "fn 0xc6a10 (decay of the AI block map 0x1fde480: (N/10)^2 blocks of 160 bytes, a row of blocks = 16N bytes) runs over 8 rows per round with displacements k*0x1900 + c from a pointer into the block map: row offsets, i.e. map constants 16N*k + c. The finder took rows 1..6 for fields of the map object (rel-ptr-inferred, base 0x2254c00). In the engines built before 2026-12-06 the c = 0 field of every row was right, the c != 0 fields of row -1 and of rows 3..6 were not, and the lea at 0xc6a2b, the round count (r8d = N/80) and the step (128N) stayed at 400. Proven by execution (r2_sites: register = block map, not the map object). 2026-12-06"
+  },
+  {
+    "rva": "0xc6b6a",
+    "kind": "disp",
+    "formula": [
+      0,
+      32,
+      0,
+      0,
+      16
+    ],
+    "why": "fn 0xc6a10 (decay of the AI block map 0x1fde480: (N/10)^2 blocks of 160 bytes, a row of blocks = 16N bytes) runs over 8 rows per round with displacements k*0x1900 + c from a pointer into the block map: row offsets, i.e. map constants 16N*k + c. The finder took rows 1..6 for fields of the map object (rel-ptr-inferred, base 0x2254c00). In the engines built before 2026-12-06 the c = 0 field of every row was right, the c != 0 fields of row -1 and of rows 3..6 were not, and the lea at 0xc6a2b, the round count (r8d = N/80) and the step (128N) stayed at 400. Proven by execution (r2_sites: register = block map, not the map object). 2026-12-06"
+  },
+  {
+    "rva": "0xc6b75",
+    "kind": "disp",
+    "formula": [
+      0,
+      64,
+      0,
+      0,
+      -28
+    ],
+    "why": "fn 0xc6a10 (decay of the AI block map 0x1fde480: (N/10)^2 blocks of 160 bytes, a row of blocks = 16N bytes) runs over 8 rows per round with displacements k*0x1900 + c from a pointer into the block map: row offsets, i.e. map constants 16N*k + c. The finder took rows 1..6 for fields of the map object (rel-ptr-inferred, base 0x2254c00). In the engines built before 2026-12-06 the c = 0 field of every row was right, the c != 0 fields of row -1 and of rows 3..6 were not, and the lea at 0xc6a2b, the round count (r8d = N/80) and the step (128N) stayed at 400. Proven by execution (r2_sites: register = block map, not the map object). 2026-12-06"
+  },
+  {
+    "rva": "0xc6b7c",
+    "kind": "disp",
+    "formula": [
+      0,
+      64,
+      0,
+      0,
+      32
+    ],
+    "why": "fn 0xc6a10 (decay of the AI block map 0x1fde480: (N/10)^2 blocks of 160 bytes, a row of blocks = 16N bytes) runs over 8 rows per round with displacements k*0x1900 + c from a pointer into the block map: row offsets, i.e. map constants 16N*k + c. The finder took rows 1..6 for fields of the map object (rel-ptr-inferred, base 0x2254c00). In the engines built before 2026-12-06 the c = 0 field of every row was right, the c != 0 fields of row -1 and of rows 3..6 were not, and the lea at 0xc6a2b, the round count (r8d = N/80) and the step (128N) stayed at 400. Proven by execution (r2_sites: register = block map, not the map object). 2026-12-06"
+  },
+  {
+    "rva": "0xc6b82",
+    "kind": "disp",
+    "formula": [
+      0,
+      64,
+      0,
+      0,
+      0
+    ],
+    "why": "fn 0xc6a10 (decay of the AI block map 0x1fde480: (N/10)^2 blocks of 160 bytes, a row of blocks = 16N bytes) runs over 8 rows per round with displacements k*0x1900 + c from a pointer into the block map: row offsets, i.e. map constants 16N*k + c. The finder took rows 1..6 for fields of the map object (rel-ptr-inferred, base 0x2254c00). In the engines built before 2026-12-06 the c = 0 field of every row was right, the c != 0 fields of row -1 and of rows 3..6 were not, and the lea at 0xc6a2b, the round count (r8d = N/80) and the step (128N) stayed at 400. Proven by execution (r2_sites: register = block map, not the map object). 2026-12-06"
+  },
+  {
+    "rva": "0xc6b8e",
+    "kind": "disp",
+    "formula": [
+      0,
+      64,
+      0,
+      0,
+      16
+    ],
+    "why": "fn 0xc6a10 (decay of the AI block map 0x1fde480: (N/10)^2 blocks of 160 bytes, a row of blocks = 16N bytes) runs over 8 rows per round with displacements k*0x1900 + c from a pointer into the block map: row offsets, i.e. map constants 16N*k + c. The finder took rows 1..6 for fields of the map object (rel-ptr-inferred, base 0x2254c00). In the engines built before 2026-12-06 the c = 0 field of every row was right, the c != 0 fields of row -1 and of rows 3..6 were not, and the lea at 0xc6a2b, the round count (r8d = N/80) and the step (128N) stayed at 400. Proven by execution (r2_sites: register = block map, not the map object). 2026-12-06"
+  },
+  {
+    "rva": "0xc6b9a",
+    "kind": "disp",
+    "formula": [
+      0,
+      64,
+      0,
+      0,
+      32
+    ],
+    "why": "fn 0xc6a10 (decay of the AI block map 0x1fde480: (N/10)^2 blocks of 160 bytes, a row of blocks = 16N bytes) runs over 8 rows per round with displacements k*0x1900 + c from a pointer into the block map: row offsets, i.e. map constants 16N*k + c. The finder took rows 1..6 for fields of the map object (rel-ptr-inferred, base 0x2254c00). In the engines built before 2026-12-06 the c = 0 field of every row was right, the c != 0 fields of row -1 and of rows 3..6 were not, and the lea at 0xc6a2b, the round count (r8d = N/80) and the step (128N) stayed at 400. Proven by execution (r2_sites: register = block map, not the map object). 2026-12-06"
+  },
+  {
+    "rva": "0xc6ba0",
+    "kind": "disp",
+    "formula": [
+      0,
+      64,
+      0,
+      0,
+      8
+    ],
+    "why": "fn 0xc6a10 (decay of the AI block map 0x1fde480: (N/10)^2 blocks of 160 bytes, a row of blocks = 16N bytes) runs over 8 rows per round with displacements k*0x1900 + c from a pointer into the block map: row offsets, i.e. map constants 16N*k + c. The finder took rows 1..6 for fields of the map object (rel-ptr-inferred, base 0x2254c00). In the engines built before 2026-12-06 the c = 0 field of every row was right, the c != 0 fields of row -1 and of rows 3..6 were not, and the lea at 0xc6a2b, the round count (r8d = N/80) and the step (128N) stayed at 400. Proven by execution (r2_sites: register = block map, not the map object). 2026-12-06"
+  },
+  {
+    "rva": "0xc6bac",
+    "kind": "disp",
+    "formula": [
+      0,
+      64,
+      0,
+      0,
+      -64
+    ],
+    "why": "fn 0xc6a10 (decay of the AI block map 0x1fde480: (N/10)^2 blocks of 160 bytes, a row of blocks = 16N bytes) runs over 8 rows per round with displacements k*0x1900 + c from a pointer into the block map: row offsets, i.e. map constants 16N*k + c. The finder took rows 1..6 for fields of the map object (rel-ptr-inferred, base 0x2254c00). In the engines built before 2026-12-06 the c = 0 field of every row was right, the c != 0 fields of row -1 and of rows 3..6 were not, and the lea at 0xc6a2b, the round count (r8d = N/80) and the step (128N) stayed at 400. Proven by execution (r2_sites: register = block map, not the map object). 2026-12-06"
+  },
+  {
+    "rva": "0xc6bb5",
+    "kind": "disp",
+    "formula": [
+      0,
+      64,
+      0,
+      0,
+      16
+    ],
+    "why": "fn 0xc6a10 (decay of the AI block map 0x1fde480: (N/10)^2 blocks of 160 bytes, a row of blocks = 16N bytes) runs over 8 rows per round with displacements k*0x1900 + c from a pointer into the block map: row offsets, i.e. map constants 16N*k + c. The finder took rows 1..6 for fields of the map object (rel-ptr-inferred, base 0x2254c00). In the engines built before 2026-12-06 the c = 0 field of every row was right, the c != 0 fields of row -1 and of rows 3..6 were not, and the lea at 0xc6a2b, the round count (r8d = N/80) and the step (128N) stayed at 400. Proven by execution (r2_sites: register = block map, not the map object). 2026-12-06"
+  },
+  {
+    "rva": "0xc6bc4",
+    "kind": "disp",
+    "formula": [
+      0,
+      64,
+      0,
+      0,
+      12
+    ],
+    "why": "fn 0xc6a10 (decay of the AI block map 0x1fde480: (N/10)^2 blocks of 160 bytes, a row of blocks = 16N bytes) runs over 8 rows per round with displacements k*0x1900 + c from a pointer into the block map: row offsets, i.e. map constants 16N*k + c. The finder took rows 1..6 for fields of the map object (rel-ptr-inferred, base 0x2254c00). In the engines built before 2026-12-06 the c = 0 field of every row was right, the c != 0 fields of row -1 and of rows 3..6 were not, and the lea at 0xc6a2b, the round count (r8d = N/80) and the step (128N) stayed at 400. Proven by execution (r2_sites: register = block map, not the map object). 2026-12-06"
+  },
+  {
+    "rva": "0xc6bcf",
+    "kind": "disp",
+    "formula": [
+      0,
+      64,
+      0,
+      0,
+      16
+    ],
+    "why": "fn 0xc6a10 (decay of the AI block map 0x1fde480: (N/10)^2 blocks of 160 bytes, a row of blocks = 16N bytes) runs over 8 rows per round with displacements k*0x1900 + c from a pointer into the block map: row offsets, i.e. map constants 16N*k + c. The finder took rows 1..6 for fields of the map object (rel-ptr-inferred, base 0x2254c00). In the engines built before 2026-12-06 the c = 0 field of every row was right, the c != 0 fields of row -1 and of rows 3..6 were not, and the lea at 0xc6a2b, the round count (r8d = N/80) and the step (128N) stayed at 400. Proven by execution (r2_sites: register = block map, not the map object). 2026-12-06"
+  },
+  {
+    "rva": "0xc6bda",
+    "kind": "disp",
+    "formula": [
+      0,
+      96,
+      0,
+      0,
+      -28
+    ],
+    "why": "fn 0xc6a10 (decay of the AI block map 0x1fde480: (N/10)^2 blocks of 160 bytes, a row of blocks = 16N bytes) runs over 8 rows per round with displacements k*0x1900 + c from a pointer into the block map: row offsets, i.e. map constants 16N*k + c. The finder took rows 1..6 for fields of the map object (rel-ptr-inferred, base 0x2254c00). In the engines built before 2026-12-06 the c = 0 field of every row was right, the c != 0 fields of row -1 and of rows 3..6 were not, and the lea at 0xc6a2b, the round count (r8d = N/80) and the step (128N) stayed at 400. Proven by execution (r2_sites: register = block map, not the map object). 2026-12-06"
+  },
+  {
+    "rva": "0xc6be1",
+    "kind": "disp",
+    "formula": [
+      0,
+      96,
+      0,
+      0,
+      32
+    ],
+    "why": "fn 0xc6a10 (decay of the AI block map 0x1fde480: (N/10)^2 blocks of 160 bytes, a row of blocks = 16N bytes) runs over 8 rows per round with displacements k*0x1900 + c from a pointer into the block map: row offsets, i.e. map constants 16N*k + c. The finder took rows 1..6 for fields of the map object (rel-ptr-inferred, base 0x2254c00). In the engines built before 2026-12-06 the c = 0 field of every row was right, the c != 0 fields of row -1 and of rows 3..6 were not, and the lea at 0xc6a2b, the round count (r8d = N/80) and the step (128N) stayed at 400. Proven by execution (r2_sites: register = block map, not the map object). 2026-12-06"
+  },
+  {
+    "rva": "0xc6be7",
+    "kind": "disp",
+    "formula": [
+      0,
+      96,
+      0,
+      0,
+      0
+    ],
+    "why": "fn 0xc6a10 (decay of the AI block map 0x1fde480: (N/10)^2 blocks of 160 bytes, a row of blocks = 16N bytes) runs over 8 rows per round with displacements k*0x1900 + c from a pointer into the block map: row offsets, i.e. map constants 16N*k + c. The finder took rows 1..6 for fields of the map object (rel-ptr-inferred, base 0x2254c00). In the engines built before 2026-12-06 the c = 0 field of every row was right, the c != 0 fields of row -1 and of rows 3..6 were not, and the lea at 0xc6a2b, the round count (r8d = N/80) and the step (128N) stayed at 400. Proven by execution (r2_sites: register = block map, not the map object). 2026-12-06"
+  },
+  {
+    "rva": "0xc6bf3",
+    "kind": "disp",
+    "formula": [
+      0,
+      96,
+      0,
+      0,
+      16
+    ],
+    "why": "fn 0xc6a10 (decay of the AI block map 0x1fde480: (N/10)^2 blocks of 160 bytes, a row of blocks = 16N bytes) runs over 8 rows per round with displacements k*0x1900 + c from a pointer into the block map: row offsets, i.e. map constants 16N*k + c. The finder took rows 1..6 for fields of the map object (rel-ptr-inferred, base 0x2254c00). In the engines built before 2026-12-06 the c = 0 field of every row was right, the c != 0 fields of row -1 and of rows 3..6 were not, and the lea at 0xc6a2b, the round count (r8d = N/80) and the step (128N) stayed at 400. Proven by execution (r2_sites: register = block map, not the map object). 2026-12-06"
+  },
+  {
+    "rva": "0xc6bff",
+    "kind": "disp",
+    "formula": [
+      0,
+      96,
+      0,
+      0,
+      32
+    ],
+    "why": "fn 0xc6a10 (decay of the AI block map 0x1fde480: (N/10)^2 blocks of 160 bytes, a row of blocks = 16N bytes) runs over 8 rows per round with displacements k*0x1900 + c from a pointer into the block map: row offsets, i.e. map constants 16N*k + c. The finder took rows 1..6 for fields of the map object (rel-ptr-inferred, base 0x2254c00). In the engines built before 2026-12-06 the c = 0 field of every row was right, the c != 0 fields of row -1 and of rows 3..6 were not, and the lea at 0xc6a2b, the round count (r8d = N/80) and the step (128N) stayed at 400. Proven by execution (r2_sites: register = block map, not the map object). 2026-12-06"
+  },
+  {
+    "rva": "0xc6c05",
+    "kind": "disp",
+    "formula": [
+      0,
+      96,
+      0,
+      0,
+      8
+    ],
+    "why": "fn 0xc6a10 (decay of the AI block map 0x1fde480: (N/10)^2 blocks of 160 bytes, a row of blocks = 16N bytes) runs over 8 rows per round with displacements k*0x1900 + c from a pointer into the block map: row offsets, i.e. map constants 16N*k + c. The finder took rows 1..6 for fields of the map object (rel-ptr-inferred, base 0x2254c00). In the engines built before 2026-12-06 the c = 0 field of every row was right, the c != 0 fields of row -1 and of rows 3..6 were not, and the lea at 0xc6a2b, the round count (r8d = N/80) and the step (128N) stayed at 400. Proven by execution (r2_sites: register = block map, not the map object). 2026-12-06"
+  },
+  {
+    "rva": "0xc6c11",
+    "kind": "disp",
+    "formula": [
+      0,
+      96,
+      0,
+      0,
+      -64
+    ],
+    "why": "fn 0xc6a10 (decay of the AI block map 0x1fde480: (N/10)^2 blocks of 160 bytes, a row of blocks = 16N bytes) runs over 8 rows per round with displacements k*0x1900 + c from a pointer into the block map: row offsets, i.e. map constants 16N*k + c. The finder took rows 1..6 for fields of the map object (rel-ptr-inferred, base 0x2254c00). In the engines built before 2026-12-06 the c = 0 field of every row was right, the c != 0 fields of row -1 and of rows 3..6 were not, and the lea at 0xc6a2b, the round count (r8d = N/80) and the step (128N) stayed at 400. Proven by execution (r2_sites: register = block map, not the map object). 2026-12-06"
+  },
+  {
+    "rva": "0xc6c1a",
+    "kind": "disp",
+    "formula": [
+      0,
+      96,
+      0,
+      0,
+      16
+    ],
+    "why": "fn 0xc6a10 (decay of the AI block map 0x1fde480: (N/10)^2 blocks of 160 bytes, a row of blocks = 16N bytes) runs over 8 rows per round with displacements k*0x1900 + c from a pointer into the block map: row offsets, i.e. map constants 16N*k + c. The finder took rows 1..6 for fields of the map object (rel-ptr-inferred, base 0x2254c00). In the engines built before 2026-12-06 the c = 0 field of every row was right, the c != 0 fields of row -1 and of rows 3..6 were not, and the lea at 0xc6a2b, the round count (r8d = N/80) and the step (128N) stayed at 400. Proven by execution (r2_sites: register = block map, not the map object). 2026-12-06"
+  },
+  {
+    "rva": "0xc6c29",
+    "kind": "disp",
+    "formula": [
+      0,
+      96,
+      0,
+      0,
+      12
+    ],
+    "why": "fn 0xc6a10 (decay of the AI block map 0x1fde480: (N/10)^2 blocks of 160 bytes, a row of blocks = 16N bytes) runs over 8 rows per round with displacements k*0x1900 + c from a pointer into the block map: row offsets, i.e. map constants 16N*k + c. The finder took rows 1..6 for fields of the map object (rel-ptr-inferred, base 0x2254c00). In the engines built before 2026-12-06 the c = 0 field of every row was right, the c != 0 fields of row -1 and of rows 3..6 were not, and the lea at 0xc6a2b, the round count (r8d = N/80) and the step (128N) stayed at 400. Proven by execution (r2_sites: register = block map, not the map object). 2026-12-06"
+  },
+  {
+    "rva": "0xc6c34",
+    "kind": "disp",
+    "formula": [
+      0,
+      96,
+      0,
+      0,
+      16
+    ],
+    "why": "fn 0xc6a10 (decay of the AI block map 0x1fde480: (N/10)^2 blocks of 160 bytes, a row of blocks = 16N bytes) runs over 8 rows per round with displacements k*0x1900 + c from a pointer into the block map: row offsets, i.e. map constants 16N*k + c. The finder took rows 1..6 for fields of the map object (rel-ptr-inferred, base 0x2254c00). In the engines built before 2026-12-06 the c = 0 field of every row was right, the c != 0 fields of row -1 and of rows 3..6 were not, and the lea at 0xc6a2b, the round count (r8d = N/80) and the step (128N) stayed at 400. Proven by execution (r2_sites: register = block map, not the map object). 2026-12-06"
+  },
+  {
+    "rva": "0xc6c3f",
+    "kind": "disp",
+    "formula": [
+      0,
+      128,
+      0,
+      0,
+      -28
+    ],
+    "why": "fn 0xc6a10 (decay of the AI block map 0x1fde480: (N/10)^2 blocks of 160 bytes, a row of blocks = 16N bytes) runs over 8 rows per round with displacements k*0x1900 + c from a pointer into the block map: row offsets, i.e. map constants 16N*k + c. The finder took rows 1..6 for fields of the map object (rel-ptr-inferred, base 0x2254c00). In the engines built before 2026-12-06 the c = 0 field of every row was right, the c != 0 fields of row -1 and of rows 3..6 were not, and the lea at 0xc6a2b, the round count (r8d = N/80) and the step (128N) stayed at 400. Proven by execution (r2_sites: register = block map, not the map object). 2026-12-06"
+  },
+  {
+    "rva": "0xc6c46",
+    "kind": "disp",
+    "formula": [
+      0,
+      128,
+      0,
+      0,
+      32
+    ],
+    "why": "fn 0xc6a10 (decay of the AI block map 0x1fde480: (N/10)^2 blocks of 160 bytes, a row of blocks = 16N bytes) runs over 8 rows per round with displacements k*0x1900 + c from a pointer into the block map: row offsets, i.e. map constants 16N*k + c. The finder took rows 1..6 for fields of the map object (rel-ptr-inferred, base 0x2254c00). In the engines built before 2026-12-06 the c = 0 field of every row was right, the c != 0 fields of row -1 and of rows 3..6 were not, and the lea at 0xc6a2b, the round count (r8d = N/80) and the step (128N) stayed at 400. Proven by execution (r2_sites: register = block map, not the map object). 2026-12-06"
+  },
+  {
+    "rva": "0xc6c4c",
+    "kind": "disp",
+    "formula": [
+      0,
+      128,
+      0,
+      0,
+      0
+    ],
+    "why": "fn 0xc6a10 (decay of the AI block map 0x1fde480: (N/10)^2 blocks of 160 bytes, a row of blocks = 16N bytes) runs over 8 rows per round with displacements k*0x1900 + c from a pointer into the block map: row offsets, i.e. map constants 16N*k + c. The finder took rows 1..6 for fields of the map object (rel-ptr-inferred, base 0x2254c00). In the engines built before 2026-12-06 the c = 0 field of every row was right, the c != 0 fields of row -1 and of rows 3..6 were not, and the lea at 0xc6a2b, the round count (r8d = N/80) and the step (128N) stayed at 400. Proven by execution (r2_sites: register = block map, not the map object). 2026-12-06"
+  },
+  {
+    "rva": "0xc6c58",
+    "kind": "disp",
+    "formula": [
+      0,
+      128,
+      0,
+      0,
+      16
+    ],
+    "why": "fn 0xc6a10 (decay of the AI block map 0x1fde480: (N/10)^2 blocks of 160 bytes, a row of blocks = 16N bytes) runs over 8 rows per round with displacements k*0x1900 + c from a pointer into the block map: row offsets, i.e. map constants 16N*k + c. The finder took rows 1..6 for fields of the map object (rel-ptr-inferred, base 0x2254c00). In the engines built before 2026-12-06 the c = 0 field of every row was right, the c != 0 fields of row -1 and of rows 3..6 were not, and the lea at 0xc6a2b, the round count (r8d = N/80) and the step (128N) stayed at 400. Proven by execution (r2_sites: register = block map, not the map object). 2026-12-06"
+  },
+  {
+    "rva": "0xc6c64",
+    "kind": "disp",
+    "formula": [
+      0,
+      128,
+      0,
+      0,
+      32
+    ],
+    "why": "fn 0xc6a10 (decay of the AI block map 0x1fde480: (N/10)^2 blocks of 160 bytes, a row of blocks = 16N bytes) runs over 8 rows per round with displacements k*0x1900 + c from a pointer into the block map: row offsets, i.e. map constants 16N*k + c. The finder took rows 1..6 for fields of the map object (rel-ptr-inferred, base 0x2254c00). In the engines built before 2026-12-06 the c = 0 field of every row was right, the c != 0 fields of row -1 and of rows 3..6 were not, and the lea at 0xc6a2b, the round count (r8d = N/80) and the step (128N) stayed at 400. Proven by execution (r2_sites: register = block map, not the map object). 2026-12-06"
+  },
+  {
+    "rva": "0xc6c6a",
+    "kind": "disp",
+    "formula": [
+      0,
+      128,
+      0,
+      0,
+      8
+    ],
+    "why": "fn 0xc6a10 (decay of the AI block map 0x1fde480: (N/10)^2 blocks of 160 bytes, a row of blocks = 16N bytes) runs over 8 rows per round with displacements k*0x1900 + c from a pointer into the block map: row offsets, i.e. map constants 16N*k + c. The finder took rows 1..6 for fields of the map object (rel-ptr-inferred, base 0x2254c00). In the engines built before 2026-12-06 the c = 0 field of every row was right, the c != 0 fields of row -1 and of rows 3..6 were not, and the lea at 0xc6a2b, the round count (r8d = N/80) and the step (128N) stayed at 400. Proven by execution (r2_sites: register = block map, not the map object). 2026-12-06"
+  },
+  {
+    "rva": "0xc6c76",
+    "kind": "disp",
+    "formula": [
+      0,
+      128,
+      0,
+      0,
+      -64
+    ],
+    "why": "fn 0xc6a10 (decay of the AI block map 0x1fde480: (N/10)^2 blocks of 160 bytes, a row of blocks = 16N bytes) runs over 8 rows per round with displacements k*0x1900 + c from a pointer into the block map: row offsets, i.e. map constants 16N*k + c. The finder took rows 1..6 for fields of the map object (rel-ptr-inferred, base 0x2254c00). In the engines built before 2026-12-06 the c = 0 field of every row was right, the c != 0 fields of row -1 and of rows 3..6 were not, and the lea at 0xc6a2b, the round count (r8d = N/80) and the step (128N) stayed at 400. Proven by execution (r2_sites: register = block map, not the map object). 2026-12-06"
+  },
+  {
+    "rva": "0xc6c7f",
+    "kind": "disp",
+    "formula": [
+      0,
+      128,
+      0,
+      0,
+      16
+    ],
+    "why": "fn 0xc6a10 (decay of the AI block map 0x1fde480: (N/10)^2 blocks of 160 bytes, a row of blocks = 16N bytes) runs over 8 rows per round with displacements k*0x1900 + c from a pointer into the block map: row offsets, i.e. map constants 16N*k + c. The finder took rows 1..6 for fields of the map object (rel-ptr-inferred, base 0x2254c00). In the engines built before 2026-12-06 the c = 0 field of every row was right, the c != 0 fields of row -1 and of rows 3..6 were not, and the lea at 0xc6a2b, the round count (r8d = N/80) and the step (128N) stayed at 400. Proven by execution (r2_sites: register = block map, not the map object). 2026-12-06"
+  },
+  {
+    "rva": "0xc6c8e",
+    "kind": "disp",
+    "formula": [
+      0,
+      128,
+      0,
+      0,
+      12
+    ],
+    "why": "fn 0xc6a10 (decay of the AI block map 0x1fde480: (N/10)^2 blocks of 160 bytes, a row of blocks = 16N bytes) runs over 8 rows per round with displacements k*0x1900 + c from a pointer into the block map: row offsets, i.e. map constants 16N*k + c. The finder took rows 1..6 for fields of the map object (rel-ptr-inferred, base 0x2254c00). In the engines built before 2026-12-06 the c = 0 field of every row was right, the c != 0 fields of row -1 and of rows 3..6 were not, and the lea at 0xc6a2b, the round count (r8d = N/80) and the step (128N) stayed at 400. Proven by execution (r2_sites: register = block map, not the map object). 2026-12-06"
+  },
+  {
+    "rva": "0xc6c99",
+    "kind": "disp",
+    "formula": [
+      0,
+      128,
+      0,
+      0,
+      16
+    ],
+    "why": "fn 0xc6a10 (decay of the AI block map 0x1fde480: (N/10)^2 blocks of 160 bytes, a row of blocks = 16N bytes) runs over 8 rows per round with displacements k*0x1900 + c from a pointer into the block map: row offsets, i.e. map constants 16N*k + c. The finder took rows 1..6 for fields of the map object (rel-ptr-inferred, base 0x2254c00). In the engines built before 2026-12-06 the c = 0 field of every row was right, the c != 0 fields of row -1 and of rows 3..6 were not, and the lea at 0xc6a2b, the round count (r8d = N/80) and the step (128N) stayed at 400. Proven by execution (r2_sites: register = block map, not the map object). 2026-12-06"
+  },
+  {
+    "rva": "0xc6ca4",
+    "kind": "disp",
+    "formula": [
+      0,
+      160,
+      0,
+      0,
+      -28
+    ],
+    "why": "fn 0xc6a10 (decay of the AI block map 0x1fde480: (N/10)^2 blocks of 160 bytes, a row of blocks = 16N bytes) runs over 8 rows per round with displacements k*0x1900 + c from a pointer into the block map: row offsets, i.e. map constants 16N*k + c. The finder took rows 1..6 for fields of the map object (rel-ptr-inferred, base 0x2254c00). In the engines built before 2026-12-06 the c = 0 field of every row was right, the c != 0 fields of row -1 and of rows 3..6 were not, and the lea at 0xc6a2b, the round count (r8d = N/80) and the step (128N) stayed at 400. Proven by execution (r2_sites: register = block map, not the map object). 2026-12-06"
+  },
+  {
+    "rva": "0xc6cab",
+    "kind": "disp",
+    "formula": [
+      0,
+      160,
+      0,
+      0,
+      32
+    ],
+    "why": "fn 0xc6a10 (decay of the AI block map 0x1fde480: (N/10)^2 blocks of 160 bytes, a row of blocks = 16N bytes) runs over 8 rows per round with displacements k*0x1900 + c from a pointer into the block map: row offsets, i.e. map constants 16N*k + c. The finder took rows 1..6 for fields of the map object (rel-ptr-inferred, base 0x2254c00). In the engines built before 2026-12-06 the c = 0 field of every row was right, the c != 0 fields of row -1 and of rows 3..6 were not, and the lea at 0xc6a2b, the round count (r8d = N/80) and the step (128N) stayed at 400. Proven by execution (r2_sites: register = block map, not the map object). 2026-12-06"
+  },
+  {
+    "rva": "0xc6cb1",
+    "kind": "disp",
+    "formula": [
+      0,
+      160,
+      0,
+      0,
+      0
+    ],
+    "why": "fn 0xc6a10 (decay of the AI block map 0x1fde480: (N/10)^2 blocks of 160 bytes, a row of blocks = 16N bytes) runs over 8 rows per round with displacements k*0x1900 + c from a pointer into the block map: row offsets, i.e. map constants 16N*k + c. The finder took rows 1..6 for fields of the map object (rel-ptr-inferred, base 0x2254c00). In the engines built before 2026-12-06 the c = 0 field of every row was right, the c != 0 fields of row -1 and of rows 3..6 were not, and the lea at 0xc6a2b, the round count (r8d = N/80) and the step (128N) stayed at 400. Proven by execution (r2_sites: register = block map, not the map object). 2026-12-06"
+  },
+  {
+    "rva": "0xc6cbd",
+    "kind": "disp",
+    "formula": [
+      0,
+      160,
+      0,
+      0,
+      16
+    ],
+    "why": "fn 0xc6a10 (decay of the AI block map 0x1fde480: (N/10)^2 blocks of 160 bytes, a row of blocks = 16N bytes) runs over 8 rows per round with displacements k*0x1900 + c from a pointer into the block map: row offsets, i.e. map constants 16N*k + c. The finder took rows 1..6 for fields of the map object (rel-ptr-inferred, base 0x2254c00). In the engines built before 2026-12-06 the c = 0 field of every row was right, the c != 0 fields of row -1 and of rows 3..6 were not, and the lea at 0xc6a2b, the round count (r8d = N/80) and the step (128N) stayed at 400. Proven by execution (r2_sites: register = block map, not the map object). 2026-12-06"
+  },
+  {
+    "rva": "0xc6cc9",
+    "kind": "disp",
+    "formula": [
+      0,
+      160,
+      0,
+      0,
+      32
+    ],
+    "why": "fn 0xc6a10 (decay of the AI block map 0x1fde480: (N/10)^2 blocks of 160 bytes, a row of blocks = 16N bytes) runs over 8 rows per round with displacements k*0x1900 + c from a pointer into the block map: row offsets, i.e. map constants 16N*k + c. The finder took rows 1..6 for fields of the map object (rel-ptr-inferred, base 0x2254c00). In the engines built before 2026-12-06 the c = 0 field of every row was right, the c != 0 fields of row -1 and of rows 3..6 were not, and the lea at 0xc6a2b, the round count (r8d = N/80) and the step (128N) stayed at 400. Proven by execution (r2_sites: register = block map, not the map object). 2026-12-06"
+  },
+  {
+    "rva": "0xc6ccf",
+    "kind": "disp",
+    "formula": [
+      0,
+      160,
+      0,
+      0,
+      8
+    ],
+    "why": "fn 0xc6a10 (decay of the AI block map 0x1fde480: (N/10)^2 blocks of 160 bytes, a row of blocks = 16N bytes) runs over 8 rows per round with displacements k*0x1900 + c from a pointer into the block map: row offsets, i.e. map constants 16N*k + c. The finder took rows 1..6 for fields of the map object (rel-ptr-inferred, base 0x2254c00). In the engines built before 2026-12-06 the c = 0 field of every row was right, the c != 0 fields of row -1 and of rows 3..6 were not, and the lea at 0xc6a2b, the round count (r8d = N/80) and the step (128N) stayed at 400. Proven by execution (r2_sites: register = block map, not the map object). 2026-12-06"
+  },
+  {
+    "rva": "0xc6cdb",
+    "kind": "disp",
+    "formula": [
+      0,
+      160,
+      0,
+      0,
+      -64
+    ],
+    "why": "fn 0xc6a10 (decay of the AI block map 0x1fde480: (N/10)^2 blocks of 160 bytes, a row of blocks = 16N bytes) runs over 8 rows per round with displacements k*0x1900 + c from a pointer into the block map: row offsets, i.e. map constants 16N*k + c. The finder took rows 1..6 for fields of the map object (rel-ptr-inferred, base 0x2254c00). In the engines built before 2026-12-06 the c = 0 field of every row was right, the c != 0 fields of row -1 and of rows 3..6 were not, and the lea at 0xc6a2b, the round count (r8d = N/80) and the step (128N) stayed at 400. Proven by execution (r2_sites: register = block map, not the map object). 2026-12-06"
+  },
+  {
+    "rva": "0xc6ce4",
+    "kind": "disp",
+    "formula": [
+      0,
+      160,
+      0,
+      0,
+      16
+    ],
+    "why": "fn 0xc6a10 (decay of the AI block map 0x1fde480: (N/10)^2 blocks of 160 bytes, a row of blocks = 16N bytes) runs over 8 rows per round with displacements k*0x1900 + c from a pointer into the block map: row offsets, i.e. map constants 16N*k + c. The finder took rows 1..6 for fields of the map object (rel-ptr-inferred, base 0x2254c00). In the engines built before 2026-12-06 the c = 0 field of every row was right, the c != 0 fields of row -1 and of rows 3..6 were not, and the lea at 0xc6a2b, the round count (r8d = N/80) and the step (128N) stayed at 400. Proven by execution (r2_sites: register = block map, not the map object). 2026-12-06"
+  },
+  {
+    "rva": "0xc6cf3",
+    "kind": "disp",
+    "formula": [
+      0,
+      160,
+      0,
+      0,
+      12
+    ],
+    "why": "fn 0xc6a10 (decay of the AI block map 0x1fde480: (N/10)^2 blocks of 160 bytes, a row of blocks = 16N bytes) runs over 8 rows per round with displacements k*0x1900 + c from a pointer into the block map: row offsets, i.e. map constants 16N*k + c. The finder took rows 1..6 for fields of the map object (rel-ptr-inferred, base 0x2254c00). In the engines built before 2026-12-06 the c = 0 field of every row was right, the c != 0 fields of row -1 and of rows 3..6 were not, and the lea at 0xc6a2b, the round count (r8d = N/80) and the step (128N) stayed at 400. Proven by execution (r2_sites: register = block map, not the map object). 2026-12-06"
+  },
+  {
+    "rva": "0xc6cfe",
+    "kind": "disp",
+    "formula": [
+      0,
+      160,
+      0,
+      0,
+      16
+    ],
+    "why": "fn 0xc6a10 (decay of the AI block map 0x1fde480: (N/10)^2 blocks of 160 bytes, a row of blocks = 16N bytes) runs over 8 rows per round with displacements k*0x1900 + c from a pointer into the block map: row offsets, i.e. map constants 16N*k + c. The finder took rows 1..6 for fields of the map object (rel-ptr-inferred, base 0x2254c00). In the engines built before 2026-12-06 the c = 0 field of every row was right, the c != 0 fields of row -1 and of rows 3..6 were not, and the lea at 0xc6a2b, the round count (r8d = N/80) and the step (128N) stayed at 400. Proven by execution (r2_sites: register = block map, not the map object). 2026-12-06"
+  },
+  {
+    "rva": "0xc6d09",
+    "kind": "disp",
+    "formula": [
+      0,
+      192,
+      0,
+      0,
+      -28
+    ],
+    "why": "fn 0xc6a10 (decay of the AI block map 0x1fde480: (N/10)^2 blocks of 160 bytes, a row of blocks = 16N bytes) runs over 8 rows per round with displacements k*0x1900 + c from a pointer into the block map: row offsets, i.e. map constants 16N*k + c. The finder took rows 1..6 for fields of the map object (rel-ptr-inferred, base 0x2254c00). In the engines built before 2026-12-06 the c = 0 field of every row was right, the c != 0 fields of row -1 and of rows 3..6 were not, and the lea at 0xc6a2b, the round count (r8d = N/80) and the step (128N) stayed at 400. Proven by execution (r2_sites: register = block map, not the map object). 2026-12-06"
+  },
+  {
+    "rva": "0xc6d10",
+    "kind": "disp",
+    "formula": [
+      0,
+      192,
+      0,
+      0,
+      32
+    ],
+    "why": "fn 0xc6a10 (decay of the AI block map 0x1fde480: (N/10)^2 blocks of 160 bytes, a row of blocks = 16N bytes) runs over 8 rows per round with displacements k*0x1900 + c from a pointer into the block map: row offsets, i.e. map constants 16N*k + c. The finder took rows 1..6 for fields of the map object (rel-ptr-inferred, base 0x2254c00). In the engines built before 2026-12-06 the c = 0 field of every row was right, the c != 0 fields of row -1 and of rows 3..6 were not, and the lea at 0xc6a2b, the round count (r8d = N/80) and the step (128N) stayed at 400. Proven by execution (r2_sites: register = block map, not the map object). 2026-12-06"
+  },
+  {
+    "rva": "0xc6d16",
+    "kind": "disp",
+    "formula": [
+      0,
+      192,
+      0,
+      0,
+      0
+    ],
+    "why": "fn 0xc6a10 (decay of the AI block map 0x1fde480: (N/10)^2 blocks of 160 bytes, a row of blocks = 16N bytes) runs over 8 rows per round with displacements k*0x1900 + c from a pointer into the block map: row offsets, i.e. map constants 16N*k + c. The finder took rows 1..6 for fields of the map object (rel-ptr-inferred, base 0x2254c00). In the engines built before 2026-12-06 the c = 0 field of every row was right, the c != 0 fields of row -1 and of rows 3..6 were not, and the lea at 0xc6a2b, the round count (r8d = N/80) and the step (128N) stayed at 400. Proven by execution (r2_sites: register = block map, not the map object). 2026-12-06"
+  },
+  {
+    "rva": "0xc6d22",
+    "kind": "disp",
+    "formula": [
+      0,
+      192,
+      0,
+      0,
+      16
+    ],
+    "why": "fn 0xc6a10 (decay of the AI block map 0x1fde480: (N/10)^2 blocks of 160 bytes, a row of blocks = 16N bytes) runs over 8 rows per round with displacements k*0x1900 + c from a pointer into the block map: row offsets, i.e. map constants 16N*k + c. The finder took rows 1..6 for fields of the map object (rel-ptr-inferred, base 0x2254c00). In the engines built before 2026-12-06 the c = 0 field of every row was right, the c != 0 fields of row -1 and of rows 3..6 were not, and the lea at 0xc6a2b, the round count (r8d = N/80) and the step (128N) stayed at 400. Proven by execution (r2_sites: register = block map, not the map object). 2026-12-06"
+  },
+  {
+    "rva": "0xc6d2e",
+    "kind": "disp",
+    "formula": [
+      0,
+      192,
+      0,
+      0,
+      32
+    ],
+    "why": "fn 0xc6a10 (decay of the AI block map 0x1fde480: (N/10)^2 blocks of 160 bytes, a row of blocks = 16N bytes) runs over 8 rows per round with displacements k*0x1900 + c from a pointer into the block map: row offsets, i.e. map constants 16N*k + c. The finder took rows 1..6 for fields of the map object (rel-ptr-inferred, base 0x2254c00). In the engines built before 2026-12-06 the c = 0 field of every row was right, the c != 0 fields of row -1 and of rows 3..6 were not, and the lea at 0xc6a2b, the round count (r8d = N/80) and the step (128N) stayed at 400. Proven by execution (r2_sites: register = block map, not the map object). 2026-12-06"
+  },
+  {
+    "rva": "0xc6d34",
+    "kind": "disp",
+    "formula": [
+      0,
+      192,
+      0,
+      0,
+      8
+    ],
+    "why": "fn 0xc6a10 (decay of the AI block map 0x1fde480: (N/10)^2 blocks of 160 bytes, a row of blocks = 16N bytes) runs over 8 rows per round with displacements k*0x1900 + c from a pointer into the block map: row offsets, i.e. map constants 16N*k + c. The finder took rows 1..6 for fields of the map object (rel-ptr-inferred, base 0x2254c00). In the engines built before 2026-12-06 the c = 0 field of every row was right, the c != 0 fields of row -1 and of rows 3..6 were not, and the lea at 0xc6a2b, the round count (r8d = N/80) and the step (128N) stayed at 400. Proven by execution (r2_sites: register = block map, not the map object). 2026-12-06"
+  },
+  {
+    "rva": "0xc6d40",
+    "kind": "disp",
+    "formula": [
+      0,
+      192,
+      0,
+      0,
+      -64
+    ],
+    "why": "fn 0xc6a10 (decay of the AI block map 0x1fde480: (N/10)^2 blocks of 160 bytes, a row of blocks = 16N bytes) runs over 8 rows per round with displacements k*0x1900 + c from a pointer into the block map: row offsets, i.e. map constants 16N*k + c. The finder took rows 1..6 for fields of the map object (rel-ptr-inferred, base 0x2254c00). In the engines built before 2026-12-06 the c = 0 field of every row was right, the c != 0 fields of row -1 and of rows 3..6 were not, and the lea at 0xc6a2b, the round count (r8d = N/80) and the step (128N) stayed at 400. Proven by execution (r2_sites: register = block map, not the map object). 2026-12-06"
+  },
+  {
+    "rva": "0xc6d49",
+    "kind": "disp",
+    "formula": [
+      0,
+      192,
+      0,
+      0,
+      16
+    ],
+    "why": "fn 0xc6a10 (decay of the AI block map 0x1fde480: (N/10)^2 blocks of 160 bytes, a row of blocks = 16N bytes) runs over 8 rows per round with displacements k*0x1900 + c from a pointer into the block map: row offsets, i.e. map constants 16N*k + c. The finder took rows 1..6 for fields of the map object (rel-ptr-inferred, base 0x2254c00). In the engines built before 2026-12-06 the c = 0 field of every row was right, the c != 0 fields of row -1 and of rows 3..6 were not, and the lea at 0xc6a2b, the round count (r8d = N/80) and the step (128N) stayed at 400. Proven by execution (r2_sites: register = block map, not the map object). 2026-12-06"
+  },
+  {
+    "rva": "0xc6d58",
+    "kind": "disp",
+    "formula": [
+      0,
+      192,
+      0,
+      0,
+      12
+    ],
+    "why": "fn 0xc6a10 (decay of the AI block map 0x1fde480: (N/10)^2 blocks of 160 bytes, a row of blocks = 16N bytes) runs over 8 rows per round with displacements k*0x1900 + c from a pointer into the block map: row offsets, i.e. map constants 16N*k + c. The finder took rows 1..6 for fields of the map object (rel-ptr-inferred, base 0x2254c00). In the engines built before 2026-12-06 the c = 0 field of every row was right, the c != 0 fields of row -1 and of rows 3..6 were not, and the lea at 0xc6a2b, the round count (r8d = N/80) and the step (128N) stayed at 400. Proven by execution (r2_sites: register = block map, not the map object). 2026-12-06"
+  },
+  {
+    "rva": "0xc6d63",
+    "kind": "disp",
+    "formula": [
+      0,
+      192,
+      0,
+      0,
+      16
+    ],
+    "why": "fn 0xc6a10 (decay of the AI block map 0x1fde480: (N/10)^2 blocks of 160 bytes, a row of blocks = 16N bytes) runs over 8 rows per round with displacements k*0x1900 + c from a pointer into the block map: row offsets, i.e. map constants 16N*k + c. The finder took rows 1..6 for fields of the map object (rel-ptr-inferred, base 0x2254c00). In the engines built before 2026-12-06 the c = 0 field of every row was right, the c != 0 fields of row -1 and of rows 3..6 were not, and the lea at 0xc6a2b, the round count (r8d = N/80) and the step (128N) stayed at 400. Proven by execution (r2_sites: register = block map, not the map object). 2026-12-06"
+  },
+  {
+    "rva": "0xc6a2b",
+    "kind": "disp",
+    "formula": [
+      0,
+      32,
+      0,
+      0,
+      80
+    ],
+    "why": "fn 0xc6a10 (decay of the AI block map 0x1fde480: (N/10)^2 blocks of 160 bytes, a row of blocks = 16N bytes) runs over 8 rows per round with displacements k*0x1900 + c from a pointer into the block map: row offsets, i.e. map constants 16N*k + c. The finder took rows 1..6 for fields of the map object (rel-ptr-inferred, base 0x2254c00). In the engines built before 2026-12-06 the c = 0 field of every row was right, the c != 0 fields of row -1 and of rows 3..6 were not, and the lea at 0xc6a2b, the round count (r8d = N/80) and the step (128N) stayed at 400. Proven by execution (r2_sites: register = block map, not the map object). 2026-12-06 Start pointer: row 1 + 0x50."
+  },
+  {
+    "rva": "0xc6a53",
+    "kind": "imm",
+    "formula": [
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "div": 8,
+    "why": "fn 0xc6a10 (decay of the AI block map 0x1fde480: (N/10)^2 blocks of 160 bytes, a row of blocks = 16N bytes) runs over 8 rows per round with displacements k*0x1900 + c from a pointer into the block map: row offsets, i.e. map constants 16N*k + c. The finder took rows 1..6 for fields of the map object (rel-ptr-inferred, base 0x2254c00). In the engines built before 2026-12-06 the c = 0 field of every row was right, the c != 0 fields of row -1 and of rows 3..6 were not, and the lea at 0xc6a2b, the round count (r8d = N/80) and the step (128N) stayed at 400. Proven by execution (r2_sites: register = block map, not the map object). 2026-12-06 Rounds of 8 rows: N/80 (40 rows = 5 rounds in the game; N is a multiple of 80)."
+  },
+  {
+    "rva": "0xc6d69",
+    "kind": "imm",
+    "formula": [
+      0,
+      256,
+      0,
+      0,
+      0
+    ],
+    "why": "fn 0xc6a10 (decay of the AI block map 0x1fde480: (N/10)^2 blocks of 160 bytes, a row of blocks = 16N bytes) runs over 8 rows per round with displacements k*0x1900 + c from a pointer into the block map: row offsets, i.e. map constants 16N*k + c. The finder took rows 1..6 for fields of the map object (rel-ptr-inferred, base 0x2254c00). In the engines built before 2026-12-06 the c = 0 field of every row was right, the c != 0 fields of row -1 and of rows 3..6 were not, and the lea at 0xc6a2b, the round count (r8d = N/80) and the step (128N) stayed at 400. Proven by execution (r2_sites: register = block map, not the map object). 2026-12-06 Step of one round: 8 rows = 128N."
+  },
+  {
+    "rva": "0x275d6",
+    "kind": "imm",
+    "formula": [
+      0,
+      0,
+      9,
+      87,
+      -1880
+    ],
+    "why": "moat list (16-byte records at 0x26b80c0 = object 0x2254c00 + 0x4634c0, N*N/10 of them, high-water mark 0x26f68c0): one entry per moat tile of a player, planned (+0xe = 1, dig progress +0xd 0..4) or dug (+0xe = 2); made by the moat tools of the editor and by the dig-moat order in game (allocator 0x27530), removed when a moat is filled (0x334b0) or the order cancelled (0x2c8f0). Entry numbers are kept as dwords everywhere (unit +0x650, arguments, results). cmp rcx, 0x3e80 in the allocator 0x27530: first-free search over entries 1..C-1 (Crusader 0x59297: 64000). The two scans 0x2c300 (recompute of the high-water mark) and 0x36320 (free entries) handle 3 entries per round from entry 1 on, so the allocator may hand out entries 1 .. C-1 only with C - 1 divisible by 3 and C <= N*N/10. C = 9x^2 + 87x - 1880 (x = N/10) is the largest such cap among the linear formulas: 16000 at 400, 62680 at 800, 138160 at 1200 (96-100 % of the exact maximum 3*floor((N*N/10-1)/3)+1). Left at 16000 the big engines stop making moat after 15999 tiles although array, high-water mark and saved size grow. Needs the save-size fix of build_patch.py (section 1041 saved with N*N/10 records): without it a save keeps only the first 16000 records."
+  },
+  {
+    "rva": "0x2c31a",
+    "kind": "imm",
+    "formula": [
+      0,
+      0,
+      3,
+      29,
+      -627
+    ],
+    "why": "moat list (see the entry 0x275d6): mov r10d, 5333: rounds of 3 of the high-water recompute 0x2c300 (after load 0x3a49a, every few ticks via 0x44780) = (C-1)/3 with C of 0x275d6. Crusader rewrote this loop (0x61810, 63999 entries, not unrolled). C as in 0x275d6. Left at 5333 the recompute sees entries 1..15999 only: entries above vanish from lookup 0x335a0, removal and the workers' search."
+  },
+  {
+    "rva": "0x36369",
+    "kind": "imm",
+    "formula": [
+      0,
+      0,
+      3,
+      29,
+      -627
+    ],
+    "why": "moat list (see the entry 0x275d6): mov r9d, 5333: rounds of 3 of 0x36360 (number of free entries, 0x55453 refuses moat placement below 15) = (C-1)/3 (Crusader 0x6c999: 21333 = 63999/3). C as in 0x275d6."
+  },
+  {
+    "rva": "0x3a359",
+    "kind": "imm",
+    "formula": [
+      0,
+      0,
+      10,
+      0,
+      0
+    ],
+    "why": "moat list (see the entry 0x275d6): mov [obj+0x4a1cc0], 16000: high-water mark set by the load path 0x3a1c0 before its recompute (0x3a49a); the same value as 0x10546 and 0x2747b, which are map constants already (Crusader 0x718a9: 64000)."
+  },
+  {
+    "rva": "0x181fb",
+    "kind": "imm",
+    "formula": null,
+    "why": "moat list (see the entry 0x275d6): cmp esi, 16000 in the multiplayer desync hash 0x17900 (runs only when 0x2ee78e0 is set, not in single player): one checksum per 100 entries into a table of 160 dwords per player (0x2fd7454 + 4*(player*160 + block), stride from lea rcx*5 / shl 5, Crusader shl 7 = 640). The table does not grow and 1440 = 5*288 is no 5*2^k stride, so with N*N/10 the hash wrote up to 5.7 KB past its row into the other players' rows and the next sync table (0x2fd9114). Kept at 16000: only the first 16000 entries are desync-checked (as the plant/building sync arrays, proto_2000)."
+  },
+  {
+    "rva": "0x15e1e",
+    "kind": "imm",
+    "formula": null,
+    "why": "moat list (see the entry 0x275d6): cmp edx, 16000 in 0x15800: compares the 160 block checksums of two rows of the same table (0x2fd7954 vs +0x280, fixed row length 160). Kept at 16000 with 0x181fb; with N*N/10 it read 1440 dwords per row."
+  }
+]

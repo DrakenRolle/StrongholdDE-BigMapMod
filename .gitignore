@@ -1,0 +1,44 @@
+# Local analysis caches, lab notes and backups. They are rebuilt by tools/run_all.sh or hold copies of game files.
+/work/
+/backup_user_files_*/
+
+# Patched test engines and harness output: copies of the game's engine DLL, never to be committed.
+/test/
+
+# Build output
+bin/
+obj/
+/mod/out/
+__pycache__/
+*.pyc
+
+# Never commit game binaries, saved games or caches by accident
+*.dll
+*.exe
+*.pdb
+*.sav
+*.pkl
+
+# One-off experiment scripts in tools/. The ones that other files refer to are kept:
+/tools/_*.py
+!/tools/_edsess.py
+!/tools/_edwin.py
+!/tools/_edwincmp.py
+!/tools/_limhook.py
+!/tools/_painthook.py
+!/tools/_pichook.py
+!/tools/_picskip_common.py
+!/tools/_picskip_edit.py
+!/tools/_picskip_picture.py
+!/tools/_picskip_sim.py
+!/tools/_prof.py
+!/tools/_rot1.py
+!/tools/_sampler.py
+!/tools/_sidecmp.py
+!/tools/_vis.py
+!/tools/_winhook.py
+
+# Editor and assistant settings
+/.claude/
+/.vscode/
+/.vs/

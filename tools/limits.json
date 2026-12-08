@@ -1,0 +1,4237 @@
+{
+ "_comment": "BigMapMod object limits (see tools/build_patch.py). Families: org = plants (2000 x 0x9c at 0x1f82798), rock = big rocks (2000 x 32 at 0x1fcea74, not raised: the tile word of a rock is the plant limit + rock), bld = buildings (2000 x 0x2c8 at 0x27e1fc0), c4 = arrows, birds and effects (3000 x 0xc4 at 0x1e57d24; at most 9000 because a shadow is drawn with id + 10000). Units (3000) are not raised. Merged from work/limits/proto_2000 (plants, rocks, buildings, ladder) and work/limits/proto_3000 (c4). grp = groups of units ('tribes' in the return data: 1500 x 0x2bc at 0x2c4aaa8, object 0x2c4aa80; one entry per group of units, e.g. every troop placed apart from others; units keep their group index in a word at unit+0x570): merged from work/limits/int_tribes.",
+ "families": {
+  "org": {
+   "base": 2000,
+   "max_factor": 9
+  },
+  "rock": {
+   "base": 2000,
+   "max_factor": 1
+  },
+  "bld": {
+   "base": 2000,
+   "max_factor": 8
+  },
+  "c4": {
+   "base": 3000,
+   "max_factor": 3
+  },
+  "grp": {
+   "base": 1500,
+   "max_factor": 2
+  }
+ },
+ "growth": [
+  {
+   "at": "0x6d4330",
+   "per": {
+    "org": 8
+   },
+   "why": "pool A qword keys (0x6d04b0) end"
+  },
+  {
+   "at": "0x6d6270",
+   "per": {
+    "org": 4
+   },
+   "why": "pool A dword stamps (0x6d4330) end"
+  },
+  {
+   "at": "0x6d7210",
+   "per": {
+    "org": 2
+   },
+   "why": "pool A word list a end"
+  },
+  {
+   "at": "0x6d81b0",
+   "per": {
+    "org": 2
+   },
+   "why": "pool A word list b end"
+  },
+  {
+   "at": "0x6ddf90",
+   "per": {
+    "c4": 40
+   },
+   "why": "picture cache group B (units) qword[3000] at 0x6d81d0: grows because its init loop count 0x11f13b is shared with group C"
+  },
+  {
+   "at": "0x6e0e70",
+   "per": {
+    "c4": 20
+   },
+   "why": "picture cache group B dword[3000] at 0x6ddf90 (RowHook Stamps)"
+  },
+  {
+   "at": "0x6e25e0",
+   "per": {
+    "c4": 10
+   },
+   "why": "picture cache group B word list a [3000] at 0x6e0e70"
+  },
+  {
+   "at": "0x6e3d50",
+   "per": {
+    "c4": 10
+   },
+   "why": "picture cache group B word list b [3000] at 0x6e25e0 (group B header follows)"
+  },
+  {
+   "at": "0x6e9b30",
+   "per": {
+    "c4": 40
+   },
+   "why": "picture cache group C (c4) qword[3000] at 0x6e3d70; also indexed by fly SHADOW ids i+10000 (render 0x11dd3f/0x11dd4d)"
+  },
+  {
+   "at": "0x6eca10",
+   "per": {
+    "c4": 20
+   },
+   "why": "picture cache group C dword[3000] at 0x6e9b30; also indexed by shadow ids i+10000 (0x11dd18, 0x11a0bb)"
+  },
+  {
+   "at": "0x6ee180",
+   "per": {
+    "c4": 10
+   },
+   "why": "picture cache group C word list a [3000] at 0x6eca10 (holds c4 AND shadow ids: up to 2*limit entries)"
+  },
+  {
+   "at": "0x6ef8f0",
+   "per": {
+    "c4": 10
+   },
+   "why": "picture cache group C word list b [3000] at 0x6ee180 (group C header follows)"
+  },
+  {
+   "at": "0x7ddd90",
+   "per": {
+    "bld": 488
+   },
+   "why": "pool D qword keys end"
+  },
+  {
+   "at": "0x854fd0",
+   "per": {
+    "bld": 244
+   },
+   "why": "pool D dword stamps end"
+  },
+  {
+   "at": "0x8cc210",
+   "per": {
+    "bld": 244
+   },
+   "why": "pool D dword list a end"
+  },
+  {
+   "at": "0x943450",
+   "per": {
+    "bld": 244
+   },
+   "why": "pool D dword list b end"
+  },
+  {
+   "at": "0xad0420",
+   "per": {
+    "org": 8
+   },
+   "why": "pool F qword end"
+  },
+  {
+   "at": "0xad2748",
+   "per": {
+    "org": 4
+   },
+   "why": "pool F dword end"
+  },
+  {
+   "at": "0xad38dc",
+   "per": {
+    "org": 2
+   },
+   "why": "pool F word list a end"
+  },
+  {
+   "at": "0xad4a70",
+   "per": {
+    "org": 2
+   },
+   "why": "pool F word list b end"
+  },
+  {
+   "at": "0x1ee7604",
+   "per": {
+    "c4": 196
+   },
+   "why": "end of the c4 table (3000 x 0xc4 from 0x1e57d24); the 100x100 sub-structure 0x1ee7604 (save 1077) and the rest of object 0x1e57d10 follow"
+  },
+  {
+   "at": "0x1fcea58",
+   "per": {
+    "org": 156
+   },
+   "why": "org table end (2000 x 0x9c from obj+0x18)"
+  },
+  {
+   "at": "0x1fcea74",
+   "per": {
+    "org": 4
+   },
+   "why": "4 slack bytes per org in front of the rock table: keeps (rock table - org obj) a multiple of 32 with integer coefficients (0x2618 sites: +5 per org)"
+  },
+  {
+   "at": "0x293da40",
+   "per": {
+    "bld": 712
+   },
+   "why": "building table end (slot 2000 = scratch slot moves to index L)"
+  },
+  {
+   "at": "0x293f288",
+   "per": {
+    "bld": 2
+   },
+   "why": "building index list end"
+  },
+  {
+   "at": "0x2d4b038",
+   "per": {
+    "grp": 700
+   },
+   "why": "end of the grp table (entries 0..1499 x 0x2bc from 0x2c4aaa8); behind it in the same object: the legacy 500 x 0x208 group table (save 1016), scratch obj+0x13fd58 and fields obj+0x142c3c.. (their rel sites cross this point and follow automatically)"
+  }
+ ],
+ "sites": [
+  {
+   "rva": "0x10532",
+   "field": "imm",
+   "value": 2000,
+   "per": {
+    "org": 1
+   },
+   "why": "org limit/high-water init"
+  },
+  {
+   "rva": "0x3a363",
+   "field": "imm",
+   "value": 2000,
+   "per": {
+    "org": 1
+   },
+   "why": "org limit/high-water init"
+  },
+  {
+   "rva": "0xaf455",
+   "field": "imm",
+   "value": 2000,
+   "per": {
+    "org": 1
+   },
+   "why": "org limit/high-water init"
+  },
+  {
+   "rva": "0xaf3f2",
+   "field": "imm",
+   "value": 2000,
+   "per": {
+    "org": 1
+   },
+   "why": "clear loop count (org entries)"
+  },
+  {
+   "rva": "0xadbf7",
+   "field": "imm",
+   "value": 1999,
+   "per": {
+    "org": 1
+   },
+   "why": "free-slot search last index"
+  },
+  {
+   "rva": "0xadc0f",
+   "field": "imm",
+   "value": 2000,
+   "per": {
+    "org": 1
+   },
+   "why": "free-slot search end"
+  },
+  {
+   "rva": "0xaef19",
+   "field": "imm",
+   "value": 2000,
+   "per": {
+    "org": 1
+   },
+   "why": "loop over all org slots"
+  },
+  {
+   "rva": "0xaf24b",
+   "field": "imm",
+   "value": 2000,
+   "per": {
+    "org": 1
+   },
+   "why": "loop over all org slots"
+  },
+  {
+   "rva": "0xafec2",
+   "field": "imm",
+   "value": 2000,
+   "per": {
+    "org": 1
+   },
+   "why": "loop over all org slots"
+  },
+  {
+   "rva": "0xaff2a",
+   "field": "imm",
+   "value": 2000,
+   "per": {
+    "org": 1
+   },
+   "why": "loop over all org slots"
+  },
+  {
+   "rva": "0xafda7",
+   "field": "imm",
+   "value": 1999,
+   "per": {
+    "org": 1
+   },
+   "why": "1999-iteration loop over org entries 1..1999"
+  },
+  {
+   "rva": "0x1e931",
+   "field": "imm",
+   "value": 2000,
+   "per": {
+    "org": 1
+   },
+   "why": "draw: org index validity"
+  },
+  {
+   "rva": "0x11cd74",
+   "field": "imm",
+   "value": 1999,
+   "per": {
+    "org": 1
+   },
+   "why": "SHARED display value: structs_limit/orgs_limit/minerals_limit-1 in the return data (one register for three counters); follows org"
+  },
+  {
+   "rva": "0xaf27a",
+   "field": "imm",
+   "value": 2000,
+   "per": {
+    "org": 1
+   },
+   "why": "tile word split org/rock (v < L_org = org)"
+  },
+  {
+   "rva": "0x29aca",
+   "field": "imm",
+   "value": 2000,
+   "per": {
+    "org": 1
+   },
+   "why": "tile word split org/rock (v < L_org = org)"
+  },
+  {
+   "rva": "0x384cb",
+   "field": "imm",
+   "value": 2000,
+   "per": {
+    "org": 1
+   },
+   "why": "tile word split org/rock (v < L_org = org)"
+  },
+  {
+   "rva": "0x42317",
+   "field": "imm",
+   "value": 2000,
+   "per": {
+    "org": 1
+   },
+   "why": "tile word split org/rock (v < L_org = org)"
+  },
+  {
+   "rva": "0x43078",
+   "field": "imm",
+   "value": 2000,
+   "per": {
+    "org": 1
+   },
+   "why": "tile word split org/rock (v < L_org = org)"
+  },
+  {
+   "rva": "0x472ae",
+   "field": "imm",
+   "value": 2000,
+   "per": {
+    "org": 1
+   },
+   "why": "tile word split org/rock (v < L_org = org)"
+  },
+  {
+   "rva": "0x9c53d",
+   "field": "imm",
+   "value": 2000,
+   "per": {
+    "org": 1
+   },
+   "why": "tile word split org/rock (v < L_org = org)"
+  },
+  {
+   "rva": "0x9cedd",
+   "field": "imm",
+   "value": 2000,
+   "per": {
+    "org": 1
+   },
+   "why": "tile word split org/rock (v < L_org = org)"
+  },
+  {
+   "rva": "0x11865a",
+   "field": "imm",
+   "value": 2000,
+   "per": {
+    "org": 1
+   },
+   "why": "tile word split org/rock (v < L_org = org)"
+  },
+  {
+   "rva": "0x1d7cb",
+   "field": "imm",
+   "value": 2000,
+   "per": {
+    "org": 1
+   },
+   "why": "tile word split org/rock (v < L_org = org)"
+  },
+  {
+   "rva": "0x1ee7c",
+   "field": "imm",
+   "value": 2000,
+   "per": {
+    "org": 1
+   },
+   "why": "tile word split org/rock (v < L_org = org)"
+  },
+  {
+   "rva": "0x353ef",
+   "field": "imm",
+   "value": 2000,
+   "per": {
+    "org": 1
+   },
+   "why": "tile word split org/rock (v < L_org = org)"
+  },
+  {
+   "rva": "0x35708",
+   "field": "imm",
+   "value": 2000,
+   "per": {
+    "org": 1
+   },
+   "why": "tile word split org/rock (v < L_org = org)"
+  },
+  {
+   "rva": "0x2d2be",
+   "field": "imm",
+   "value": 2000,
+   "per": {
+    "org": 1
+   },
+   "why": "tile word split org/rock (cmp)"
+  },
+  {
+   "rva": "0x36cf0",
+   "field": "imm",
+   "value": 2000,
+   "per": {
+    "org": 1
+   },
+   "why": "tile word split org/rock (cmp)"
+  },
+  {
+   "rva": "0x2cfea",
+   "field": "imm",
+   "value": 2000,
+   "per": {
+    "org": 1
+   },
+   "why": "tile word split org/rock (cmp)"
+  },
+  {
+   "rva": "0x2d602",
+   "field": "imm",
+   "value": 2000,
+   "per": {
+    "org": 1
+   },
+   "why": "tile word split org/rock (cmp)"
+  },
+  {
+   "rva": "0x32736",
+   "field": "imm",
+   "value": 2000,
+   "per": {
+    "org": 1
+   },
+   "why": "tile word split org/rock (cmp)"
+  },
+  {
+   "rva": "0xc675d",
+   "field": "imm",
+   "value": 1998,
+   "per": {
+    "org": 1
+   },
+   "why": "tile word: (v-1) <= L_org-2 is an org"
+  },
+  {
+   "rva": "0x2cff2",
+   "field": "imm",
+   "value": -2000,
+   "per": {
+    "org": -1
+   },
+   "why": "rock index = v - L_org"
+  },
+  {
+   "rva": "0x2d60a",
+   "field": "imm",
+   "value": -2000,
+   "per": {
+    "org": -1
+   },
+   "why": "rock index = v - L_org"
+  },
+  {
+   "rva": "0x32753",
+   "field": "disp",
+   "value": -2000,
+   "per": {
+    "org": -1
+   },
+   "why": "rock index = v - L_org"
+  },
+  {
+   "rva": "0x36ad5",
+   "field": "imm",
+   "value": 2000,
+   "per": {
+    "org": 1
+   },
+   "why": "new rock: tile word = L_org + rock"
+  },
+  {
+   "rva": "0xafd4c",
+   "field": "disp",
+   "value": 2000,
+   "per": {
+    "org": 1
+   },
+   "why": "compare tile word with L_org + rock"
+  },
+  {
+   "rva": "0xaeda3",
+   "field": "imm",
+   "value": 9752,
+   "per": {
+    "org": 5
+   },
+   "why": "rock index offset (i+0x2618)<<5 + obj: (rock table+0xc-obj)/32 grows 160/32 per org"
+  },
+  {
+   "rva": "0xaedc2",
+   "field": "disp",
+   "value": 9752,
+   "per": {
+    "org": 5
+   },
+   "why": "same"
+  },
+  {
+   "rva": "0x32745",
+   "field": "disp",
+   "value": 33288312,
+   "per": {
+    "org": 128
+   },
+   "why": "folded rock base rock_table - L_org*32 (+field): table moves the address by 0 (it lies in front of the growth); needs +160-32 per org"
+  },
+  {
+   "rva": "0x35404",
+   "field": "disp",
+   "value": 33288324,
+   "per": {
+    "org": 128
+   },
+   "why": "folded rock base rock_table - L_org*32 (+field): table moves the address by 0 (it lies in front of the growth); needs +160-32 per org"
+  },
+  {
+   "rva": "0x3571d",
+   "field": "disp",
+   "value": 33288324,
+   "per": {
+    "org": 128
+   },
+   "why": "folded rock base rock_table - L_org*32 (+field): table moves the address by 0 (it lies in front of the growth); needs +160-32 per org"
+  },
+  {
+   "rva": "0xafdfe",
+   "field": "disp",
+   "value": 32631995,
+   "per": {
+    "org": -4
+   },
+   "why": "loop end &org[2000]+0x68 lies behind the 4 slack bytes: -4 per org"
+  },
+  {
+   "rva": "0xafe3c",
+   "field": "disp",
+   "value": 32631897,
+   "per": {
+    "org": -4
+   },
+   "why": "loop end &org[2000]+0x44 lies behind the 4 slack bytes: -4 per org"
+  },
+  {
+   "rva": "0xa44d4",
+   "field": "disp",
+   "value": 444896,
+   "per": {
+    "org": -160
+   },
+   "why": "SHARED/false base: the patch table takes base 0x1f6a8c0 (wrong, r13 = 0x2036a70 + 4*i at 0xa43ea); undo the org growth between the false base and the false target"
+  },
+  {
+   "rva": "0x11f0fa",
+   "field": "imm",
+   "value": 2000,
+   "per": {
+    "org": 1
+   },
+   "why": "pool A (type 1 = orgs) init count"
+  },
+  {
+   "rva": "0x11f10e",
+   "field": "disp",
+   "value": -4002,
+   "per": {
+    "org": -2
+   },
+   "why": "pool A init: distance between the two word lists"
+  },
+  {
+   "rva": "0x11f30b",
+   "field": "imm",
+   "value": 2250,
+   "per": {
+    "org": 1
+   },
+   "why": "pool F (type 8/9: 250 pixies + 250+org) init count"
+  },
+  {
+   "rva": "0x11f31f",
+   "field": "disp",
+   "value": -4502,
+   "per": {
+    "org": -2
+   },
+   "why": "pool F init: distance between the two word lists"
+  },
+  {
+   "rva": "0x10528",
+   "field": "imm",
+   "value": 2000,
+   "per": {
+    "bld": 1
+   },
+   "why": "bld limit/high-water init"
+  },
+  {
+   "rva": "0x3a338",
+   "field": "imm",
+   "value": 2000,
+   "per": {
+    "bld": 1
+   },
+   "why": "bld limit/high-water init"
+  },
+  {
+   "rva": "0x6fdb3",
+   "field": "imm",
+   "value": 2000,
+   "per": {
+    "bld": 1
+   },
+   "why": "bld limit/high-water init"
+  },
+  {
+   "rva": "0x7c4aa",
+   "field": "imm",
+   "value": 2000,
+   "per": {
+    "bld": 1
+   },
+   "why": "bld limit/high-water init"
+  },
+  {
+   "rva": "0x7c47c",
+   "field": "imm",
+   "value": 2000,
+   "per": {
+    "bld": 1
+   },
+   "why": "clear loop count"
+  },
+  {
+   "rva": "0x6fe59",
+   "field": "imm",
+   "value": 1999,
+   "per": {
+    "bld": 1
+   },
+   "why": "free-slot search last index"
+  },
+  {
+   "rva": "0x6fe71",
+   "field": "imm",
+   "value": 2000,
+   "per": {
+    "bld": 1
+   },
+   "why": "free-slot search end"
+  },
+  {
+   "rva": "0x7cdfc",
+   "field": "imm",
+   "value": 2000,
+   "per": {
+    "bld": 1
+   },
+   "why": "recompute high-water"
+  },
+  {
+   "rva": "0x29984",
+   "field": "imm",
+   "value": 2000,
+   "per": {
+    "bld": 1
+   },
+   "why": "loop over building slots"
+  },
+  {
+   "rva": "0x475dd",
+   "field": "imm",
+   "value": 2000,
+   "per": {
+    "bld": 1
+   },
+   "why": "loop over building slots"
+  },
+  {
+   "rva": "0x7a9c3",
+   "field": "imm",
+   "value": 2000,
+   "per": {
+    "bld": 1
+   },
+   "why": "loop over building slots"
+  },
+  {
+   "rva": "0x7ba37",
+   "field": "imm",
+   "value": 2000,
+   "per": {
+    "bld": 1
+   },
+   "why": "loop over building slots"
+  },
+  {
+   "rva": "0x7bf08",
+   "field": "imm",
+   "value": 2000,
+   "per": {
+    "bld": 1
+   },
+   "why": "loop over building slots"
+  },
+  {
+   "rva": "0x7f7e1",
+   "field": "imm",
+   "value": 2000,
+   "per": {
+    "bld": 1
+   },
+   "why": "loop over building slots"
+  },
+  {
+   "rva": "0x7f91e",
+   "field": "imm",
+   "value": 2000,
+   "per": {
+    "bld": 1
+   },
+   "why": "loop over building slots"
+  },
+  {
+   "rva": "0x7fb7a",
+   "field": "imm",
+   "value": 2000,
+   "per": {
+    "bld": 1
+   },
+   "why": "loop over building slots"
+  },
+  {
+   "rva": "0x73407",
+   "field": "imm",
+   "value": 1999,
+   "per": {
+    "bld": 1
+   },
+   "why": "1999-iteration loop"
+  },
+  {
+   "rva": "0x73461",
+   "field": "imm",
+   "value": 1999,
+   "per": {
+    "bld": 1
+   },
+   "why": "1999-iteration loop"
+  },
+  {
+   "rva": "0x7a2c3",
+   "field": "imm",
+   "value": 1999,
+   "per": {
+    "bld": 1
+   },
+   "why": "1999-iteration loop"
+  },
+  {
+   "rva": "0x7c889",
+   "field": "imm",
+   "value": 1999,
+   "per": {
+    "bld": 1
+   },
+   "why": "1999-iteration loop"
+  },
+  {
+   "rva": "0x7f557",
+   "field": "imm",
+   "value": 1999,
+   "per": {
+    "bld": 1
+   },
+   "why": "1999-iteration loop"
+  },
+  {
+   "rva": "0x7f5d1",
+   "field": "imm",
+   "value": 1999,
+   "per": {
+    "bld": 1
+   },
+   "why": "1999-iteration loop"
+  },
+  {
+   "rva": "0x71c67",
+   "field": "imm",
+   "value": 2000,
+   "per": {
+    "bld": 1
+   },
+   "why": "index validity"
+  },
+  {
+   "rva": "0x811b9",
+   "field": "imm",
+   "value": 1998,
+   "per": {
+    "bld": 1
+   },
+   "why": "index validity (idx-1) <= L-2"
+  },
+  {
+   "rva": "0x855f8",
+   "field": "imm",
+   "value": 2000,
+   "per": {
+    "bld": 1
+   },
+   "why": "loop exit value"
+  },
+  {
+   "rva": "0x7cbb9",
+   "field": "imm",
+   "value": 2000,
+   "per": {
+    "bld": 1
+   },
+   "why": "index of the scratch slot behind the table"
+  },
+  {
+   "rva": "0x66ae8",
+   "field": "disp",
+   "value": 1430345,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d349) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x6fd92",
+   "field": "disp",
+   "value": 1430232,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2d8) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x6fd9c",
+   "field": "disp",
+   "value": 1430356,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d354) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x6fda4",
+   "field": "disp",
+   "value": 1426208,
+   "per": {
+    "bld": 712
+   },
+   "why": "bld object tail field (obj+0x15c320) behind the table growth"
+  },
+  {
+   "rva": "0x703bd",
+   "field": "disp",
+   "value": 1430312,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d328) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x71036",
+   "field": "disp",
+   "value": 1430216,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2c8) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x71059",
+   "field": "disp",
+   "value": 1426216,
+   "per": {
+    "bld": 712
+   },
+   "why": "bld object tail field (obj+0x15c328) behind the table growth"
+  },
+  {
+   "rva": "0x71317",
+   "field": "disp",
+   "value": 1430216,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2c8) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x71386",
+   "field": "disp",
+   "value": 1430308,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d324) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x713bc",
+   "field": "disp",
+   "value": 1430308,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d324) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x71426",
+   "field": "disp",
+   "value": 1430216,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2c8) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x714dd",
+   "field": "disp",
+   "value": 1430216,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2c8) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x714e4",
+   "field": "disp",
+   "value": 1426216,
+   "per": {
+    "bld": 712
+   },
+   "why": "bld object tail field (obj+0x15c328) behind the table growth"
+  },
+  {
+   "rva": "0x714ec",
+   "field": "disp",
+   "value": 1430216,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2c8) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x71a06",
+   "field": "disp",
+   "value": 1430240,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2e0) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x71a25",
+   "field": "disp",
+   "value": 1430236,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2dc) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x71b47",
+   "field": "disp",
+   "value": 1424008,
+   "per": {
+    "bld": 712
+   },
+   "why": "bld object tail field (obj+0x15ba88) behind the table growth"
+  },
+  {
+   "rva": "0x71b52",
+   "field": "disp",
+   "value": 1424012,
+   "per": {
+    "bld": 712
+   },
+   "why": "bld object tail field (obj+0x15ba8c) behind the table growth"
+  },
+  {
+   "rva": "0x71b7d",
+   "field": "disp",
+   "value": 1430316,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d32c) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x71bb1",
+   "field": "disp",
+   "value": 1430320,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d330) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x71bcc",
+   "field": "disp",
+   "value": 1430316,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d32c) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x71d0b",
+   "field": "disp",
+   "value": 1430240,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2e0) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x71d2b",
+   "field": "disp",
+   "value": 1430236,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2dc) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x7336c",
+   "field": "disp",
+   "value": 1430240,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2e0) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x73389",
+   "field": "disp",
+   "value": 1430236,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2dc) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x73962",
+   "field": "disp",
+   "value": 1430240,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2e0) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x73983",
+   "field": "disp",
+   "value": 1430236,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2dc) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x73a46",
+   "field": "disp",
+   "value": 1430236,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2dc) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x73a60",
+   "field": "disp",
+   "value": 1430240,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2e0) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x73ad2",
+   "field": "disp",
+   "value": 1430240,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2e0) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x73af3",
+   "field": "disp",
+   "value": 1430236,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2dc) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x73bb0",
+   "field": "disp",
+   "value": 1430236,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2dc) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x73bcb",
+   "field": "disp",
+   "value": 1430240,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2e0) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x73c47",
+   "field": "disp",
+   "value": 1430236,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2dc) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x73c51",
+   "field": "disp",
+   "value": 1430240,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2e0) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x73d02",
+   "field": "disp",
+   "value": 1430240,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2e0) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x7426a",
+   "field": "disp",
+   "value": 1430220,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2cc) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x74270",
+   "field": "disp",
+   "value": 1430224,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2d0) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x74282",
+   "field": "disp",
+   "value": 1430228,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2d4) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x74abd",
+   "field": "disp",
+   "value": 1430236,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2dc) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x74ac3",
+   "field": "disp",
+   "value": 1430240,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2e0) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x74bbe",
+   "field": "disp",
+   "value": 1430236,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2dc) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x74bc5",
+   "field": "disp",
+   "value": 1430240,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2e0) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x75866",
+   "field": "disp",
+   "value": 1430236,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2dc) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x75878",
+   "field": "disp",
+   "value": 1430240,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2e0) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x7592d",
+   "field": "disp",
+   "value": 1430240,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2e0) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x75934",
+   "field": "disp",
+   "value": 1430236,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2dc) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x75a0c",
+   "field": "disp",
+   "value": 1430240,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2e0) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x75a1a",
+   "field": "disp",
+   "value": 1430236,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2dc) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x75a4a",
+   "field": "disp",
+   "value": 1430240,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2e0) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x75a71",
+   "field": "disp",
+   "value": 1430236,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2dc) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x75cdb",
+   "field": "disp",
+   "value": 1430236,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2dc) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x75ce1",
+   "field": "disp",
+   "value": 1430240,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2e0) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x75df1",
+   "field": "disp",
+   "value": 1430236,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2dc) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x75df8",
+   "field": "disp",
+   "value": 1430240,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2e0) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x762e3",
+   "field": "disp",
+   "value": 1424012,
+   "per": {
+    "bld": 712
+   },
+   "why": "bld object tail field (obj+0x15ba8c) behind the table growth"
+  },
+  {
+   "rva": "0x762ec",
+   "field": "disp",
+   "value": 1424024,
+   "per": {
+    "bld": 712
+   },
+   "why": "bld object tail field (obj+0x15ba98) behind the table growth"
+  },
+  {
+   "rva": "0x76367",
+   "field": "disp",
+   "value": 1425624,
+   "per": {
+    "bld": 712
+   },
+   "why": "bld object tail field (obj+0x15c0d8) behind the table growth"
+  },
+  {
+   "rva": "0x76370",
+   "field": "disp",
+   "value": 1425644,
+   "per": {
+    "bld": 712
+   },
+   "why": "bld object tail field (obj+0x15c0ec) behind the table growth"
+  },
+  {
+   "rva": "0x76379",
+   "field": "disp",
+   "value": 1425744,
+   "per": {
+    "bld": 712
+   },
+   "why": "bld object tail field (obj+0x15c150) behind the table growth"
+  },
+  {
+   "rva": "0x76382",
+   "field": "disp",
+   "value": 1425764,
+   "per": {
+    "bld": 712
+   },
+   "why": "bld object tail field (obj+0x15c164) behind the table growth"
+  },
+  {
+   "rva": "0x7638b",
+   "field": "disp",
+   "value": 1425704,
+   "per": {
+    "bld": 712
+   },
+   "why": "bld object tail field (obj+0x15c128) behind the table growth"
+  },
+  {
+   "rva": "0x76394",
+   "field": "disp",
+   "value": 1425664,
+   "per": {
+    "bld": 712
+   },
+   "why": "bld object tail field (obj+0x15c100) behind the table growth"
+  },
+  {
+   "rva": "0x7639d",
+   "field": "disp",
+   "value": 1425684,
+   "per": {
+    "bld": 712
+   },
+   "why": "bld object tail field (obj+0x15c114) behind the table growth"
+  },
+  {
+   "rva": "0x764c7",
+   "field": "disp",
+   "value": 1424012,
+   "per": {
+    "bld": 712
+   },
+   "why": "bld object tail field (obj+0x15ba8c) behind the table growth"
+  },
+  {
+   "rva": "0x764d2",
+   "field": "disp",
+   "value": 1424024,
+   "per": {
+    "bld": 712
+   },
+   "why": "bld object tail field (obj+0x15ba98) behind the table growth"
+  },
+  {
+   "rva": "0x76564",
+   "field": "disp",
+   "value": 1425624,
+   "per": {
+    "bld": 712
+   },
+   "why": "bld object tail field (obj+0x15c0d8) behind the table growth"
+  },
+  {
+   "rva": "0x7656e",
+   "field": "disp",
+   "value": 1425644,
+   "per": {
+    "bld": 712
+   },
+   "why": "bld object tail field (obj+0x15c0ec) behind the table growth"
+  },
+  {
+   "rva": "0x76578",
+   "field": "disp",
+   "value": 1425744,
+   "per": {
+    "bld": 712
+   },
+   "why": "bld object tail field (obj+0x15c150) behind the table growth"
+  },
+  {
+   "rva": "0x76582",
+   "field": "disp",
+   "value": 1425764,
+   "per": {
+    "bld": 712
+   },
+   "why": "bld object tail field (obj+0x15c164) behind the table growth"
+  },
+  {
+   "rva": "0x7658c",
+   "field": "disp",
+   "value": 1425704,
+   "per": {
+    "bld": 712
+   },
+   "why": "bld object tail field (obj+0x15c128) behind the table growth"
+  },
+  {
+   "rva": "0x76596",
+   "field": "disp",
+   "value": 1425664,
+   "per": {
+    "bld": 712
+   },
+   "why": "bld object tail field (obj+0x15c100) behind the table growth"
+  },
+  {
+   "rva": "0x765a0",
+   "field": "disp",
+   "value": 1425684,
+   "per": {
+    "bld": 712
+   },
+   "why": "bld object tail field (obj+0x15c114) behind the table growth"
+  },
+  {
+   "rva": "0x76c5d",
+   "field": "disp",
+   "value": 1430236,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2dc) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x76c64",
+   "field": "disp",
+   "value": 1430240,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2e0) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x76d3f",
+   "field": "disp",
+   "value": 1430236,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2dc) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x76d46",
+   "field": "disp",
+   "value": 1430240,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2e0) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x76db9",
+   "field": "disp",
+   "value": 1430236,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2dc) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x76dde",
+   "field": "disp",
+   "value": 1430236,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2dc) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x76e03",
+   "field": "disp",
+   "value": 1430236,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2dc) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x76e28",
+   "field": "disp",
+   "value": 1430236,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2dc) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x76e4d",
+   "field": "disp",
+   "value": 1430236,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2dc) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x76e72",
+   "field": "disp",
+   "value": 1430236,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2dc) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x76e97",
+   "field": "disp",
+   "value": 1430236,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2dc) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x76ebc",
+   "field": "disp",
+   "value": 1430236,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2dc) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x76ee1",
+   "field": "disp",
+   "value": 1430236,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2dc) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x76f06",
+   "field": "disp",
+   "value": 1430236,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2dc) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x76f28",
+   "field": "disp",
+   "value": 1430236,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2dc) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x76f4a",
+   "field": "disp",
+   "value": 1430236,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2dc) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x76f6c",
+   "field": "disp",
+   "value": 1430236,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2dc) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x76f7a",
+   "field": "disp",
+   "value": 1430240,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2e0) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x76f9f",
+   "field": "disp",
+   "value": 1430236,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2dc) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x76fac",
+   "field": "disp",
+   "value": 1430240,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2e0) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x76fb9",
+   "field": "disp",
+   "value": 1430236,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2dc) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x76fc6",
+   "field": "disp",
+   "value": 1430240,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2e0) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x76fcd",
+   "field": "disp",
+   "value": 1430236,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2dc) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x76fd9",
+   "field": "disp",
+   "value": 1430240,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2e0) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x76fef",
+   "field": "disp",
+   "value": 1430236,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2dc) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x77001",
+   "field": "disp",
+   "value": 1430240,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2e0) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x77079",
+   "field": "disp",
+   "value": 1430236,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2dc) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x77097",
+   "field": "disp",
+   "value": 1430236,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2dc) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x770b5",
+   "field": "disp",
+   "value": 1430236,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2dc) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x770d3",
+   "field": "disp",
+   "value": 1430236,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2dc) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x770f1",
+   "field": "disp",
+   "value": 1430236,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2dc) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x7710f",
+   "field": "disp",
+   "value": 1430236,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2dc) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x7712d",
+   "field": "disp",
+   "value": 1430236,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2dc) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x7714b",
+   "field": "disp",
+   "value": 1430236,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2dc) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x77169",
+   "field": "disp",
+   "value": 1430236,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2dc) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x77184",
+   "field": "disp",
+   "value": 1430236,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2dc) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x7719f",
+   "field": "disp",
+   "value": 1430236,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2dc) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x771ba",
+   "field": "disp",
+   "value": 1430236,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2dc) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x771d5",
+   "field": "disp",
+   "value": 1430236,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2dc) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x771e9",
+   "field": "disp",
+   "value": 1430236,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2dc) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x771f6",
+   "field": "disp",
+   "value": 1430240,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2e0) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x77218",
+   "field": "disp",
+   "value": 1430236,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2dc) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x77228",
+   "field": "disp",
+   "value": 1430240,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2e0) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x77235",
+   "field": "disp",
+   "value": 1430236,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2dc) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x77243",
+   "field": "disp",
+   "value": 1430240,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2e0) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x7724a",
+   "field": "disp",
+   "value": 1430236,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2dc) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x77256",
+   "field": "disp",
+   "value": 1430240,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2e0) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x7726b",
+   "field": "disp",
+   "value": 1430236,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2dc) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x77281",
+   "field": "disp",
+   "value": 1430240,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2e0) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x772e4",
+   "field": "disp",
+   "value": 1430236,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2dc) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x77305",
+   "field": "disp",
+   "value": 1430236,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2dc) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x77313",
+   "field": "disp",
+   "value": 1430240,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2e0) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x77334",
+   "field": "disp",
+   "value": 1430236,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2dc) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x77342",
+   "field": "disp",
+   "value": 1430240,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2e0) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x77363",
+   "field": "disp",
+   "value": 1430236,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2dc) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x77371",
+   "field": "disp",
+   "value": 1430240,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2e0) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x77467",
+   "field": "disp",
+   "value": 1430240,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2e0) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x77484",
+   "field": "disp",
+   "value": 1430236,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2dc) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x7a1a9",
+   "field": "disp",
+   "value": 1424008,
+   "per": {
+    "bld": 712
+   },
+   "why": "bld object tail field (obj+0x15ba88) behind the table growth"
+  },
+  {
+   "rva": "0x7a1b0",
+   "field": "disp",
+   "value": 1424012,
+   "per": {
+    "bld": 712
+   },
+   "why": "bld object tail field (obj+0x15ba8c) behind the table growth"
+  },
+  {
+   "rva": "0x7a1b7",
+   "field": "disp",
+   "value": 1424016,
+   "per": {
+    "bld": 712
+   },
+   "why": "bld object tail field (obj+0x15ba90) behind the table growth"
+  },
+  {
+   "rva": "0x7a1be",
+   "field": "disp",
+   "value": 1424020,
+   "per": {
+    "bld": 712
+   },
+   "why": "bld object tail field (obj+0x15ba94) behind the table growth"
+  },
+  {
+   "rva": "0x7a1c5",
+   "field": "disp",
+   "value": 1424024,
+   "per": {
+    "bld": 712
+   },
+   "why": "bld object tail field (obj+0x15ba98) behind the table growth"
+  },
+  {
+   "rva": "0x7a278",
+   "field": "disp",
+   "value": 1430236,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2dc) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x7a27f",
+   "field": "disp",
+   "value": 1430240,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2e0) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x7a8f8",
+   "field": "disp",
+   "value": 1430240,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2e0) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x7a916",
+   "field": "disp",
+   "value": 1430236,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2dc) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x7b6f8",
+   "field": "disp",
+   "value": 1424008,
+   "per": {
+    "bld": 712
+   },
+   "why": "bld object tail field (obj+0x15ba88) behind the table growth"
+  },
+  {
+   "rva": "0x7b706",
+   "field": "disp",
+   "value": 1424012,
+   "per": {
+    "bld": 712
+   },
+   "why": "bld object tail field (obj+0x15ba8c) behind the table growth"
+  },
+  {
+   "rva": "0x7b725",
+   "field": "disp",
+   "value": 1424016,
+   "per": {
+    "bld": 712
+   },
+   "why": "bld object tail field (obj+0x15ba90) behind the table growth"
+  },
+  {
+   "rva": "0x7b748",
+   "field": "disp",
+   "value": 1424020,
+   "per": {
+    "bld": 712
+   },
+   "why": "bld object tail field (obj+0x15ba94) behind the table growth"
+  },
+  {
+   "rva": "0x7b754",
+   "field": "disp",
+   "value": 1424024,
+   "per": {
+    "bld": 712
+   },
+   "why": "bld object tail field (obj+0x15ba98) behind the table growth"
+  },
+  {
+   "rva": "0x7be74",
+   "field": "disp",
+   "value": 1426208,
+   "per": {
+    "bld": 712
+   },
+   "why": "bld object tail field (obj+0x15c320) behind the table growth"
+  },
+  {
+   "rva": "0x7be81",
+   "field": "disp",
+   "value": 1426212,
+   "per": {
+    "bld": 712
+   },
+   "why": "bld object tail field (obj+0x15c324) behind the table growth"
+  },
+  {
+   "rva": "0x7be9d",
+   "field": "disp",
+   "value": 1426208,
+   "per": {
+    "bld": 712
+   },
+   "why": "bld object tail field (obj+0x15c320) behind the table growth"
+  },
+  {
+   "rva": "0x7c647",
+   "field": "disp",
+   "value": 1430216,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2c8) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x7c69c",
+   "field": "disp",
+   "value": 1426218,
+   "per": {
+    "bld": 712
+   },
+   "why": "bld object tail field (obj+0x15c32a) behind the table growth"
+  },
+  {
+   "rva": "0x7c6f5",
+   "field": "disp",
+   "value": 1430216,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2c8) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x7cd97",
+   "field": "disp",
+   "value": 1430308,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d324) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x7d641",
+   "field": "disp",
+   "value": 1430240,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2e0) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x7d65e",
+   "field": "disp",
+   "value": 1430236,
+   "per": {
+    "bld": 714
+   },
+   "why": "bld object tail field (obj+0x15d2dc) behind the table growth and the index-list growth"
+  },
+  {
+   "rva": "0x7e0db",
+   "field": "disp",
+   "value": 1426208,
+   "per": {
+    "bld": 712
+   },
+   "why": "bld object tail field (obj+0x15c320) behind the table growth"
+  },
+  {
+   "rva": "0x8144e",
+   "field": "disp",
+   "value": 1424012,
+   "per": {
+    "bld": 712
+   },
+   "why": "bld object tail field (obj+0x15ba8c) behind the table growth"
+  },
+  {
+   "rva": "0x81456",
+   "field": "disp",
+   "value": 1424008,
+   "per": {
+    "bld": 712
+   },
+   "why": "bld object tail field (obj+0x15ba88) behind the table growth"
+  },
+  {
+   "rva": "0x8145e",
+   "field": "disp",
+   "value": 1424020,
+   "per": {
+    "bld": 712
+   },
+   "why": "bld object tail field (obj+0x15ba94) behind the table growth"
+  },
+  {
+   "rva": "0x8146a",
+   "field": "disp",
+   "value": 1424016,
+   "per": {
+    "bld": 712
+   },
+   "why": "bld object tail field (obj+0x15ba90) behind the table growth"
+  },
+  {
+   "rva": "0x81476",
+   "field": "disp",
+   "value": 1424024,
+   "per": {
+    "bld": 712
+   },
+   "why": "bld object tail field (obj+0x15ba98) behind the table growth"
+  },
+  {
+   "rva": "0x119d17",
+   "field": "imm",
+   "value": 2000,
+   "per": {
+    "bld": 1
+   },
+   "why": "pool D key stride"
+  },
+  {
+   "rva": "0x11f241",
+   "field": "imm",
+   "value": 122000,
+   "per": {
+    "bld": 61
+   },
+   "why": "pool D init count 61*L"
+  },
+  {
+   "rva": "0x11f257",
+   "field": "disp",
+   "value": -488000,
+   "per": {
+    "bld": -244
+   },
+   "why": "pool D init: distance dword list a <- b"
+  },
+  {
+   "rva": "0x11f260",
+   "field": "disp",
+   "value": 488000,
+   "per": {
+    "bld": 244
+   },
+   "why": "pool D init: distance dword list b -> c"
+  },
+  {
+   "rva": "0x1051e",
+   "field": "imm",
+   "value": 3000,
+   "per": {
+    "c4": 1
+   },
+   "why": "map init: c4 high-water/limit field [0x1e57d14] = 3000"
+  },
+  {
+   "rva": "0x3a34f",
+   "field": "imm",
+   "value": 3000,
+   "per": {
+    "c4": 1
+   },
+   "why": "second init path: [0x1e57d14] = 3000"
+  },
+  {
+   "rva": "0x5b278",
+   "field": "imm",
+   "value": 3000,
+   "per": {
+    "c4": 1
+   },
+   "why": "allocator 0x5b210: cmp start index, 3000"
+  },
+  {
+   "rva": "0x5b296",
+   "field": "imm",
+   "value": 2999,
+   "per": {
+    "c4": 1
+   },
+   "why": "allocator 0x5b210: cmp index, 2999 (table full)"
+  },
+  {
+   "rva": "0x5b2af",
+   "field": "imm",
+   "value": 3000,
+   "per": {
+    "c4": 1
+   },
+   "why": "allocator 0x5b210: loop end 3000"
+  },
+  {
+   "rva": "0x5b3b5",
+   "field": "imm",
+   "value": 3000,
+   "per": {
+    "c4": 1
+   },
+   "why": "allocator 0x5b210 (full, reclaim path): [tab+4] = 3000"
+  },
+  {
+   "rva": "0x5b411",
+   "field": "imm",
+   "value": 3000,
+   "per": {
+    "c4": 1
+   },
+   "why": "allocator 0x5b210 reclaim scan end 3000"
+  },
+  {
+   "rva": "0x5b41a",
+   "field": "imm",
+   "value": 2999,
+   "per": {
+    "c4": 1
+   },
+   "why": "allocator 0x5b210 refuse: [tab+8] = 2999"
+  },
+  {
+   "rva": "0x5bd44",
+   "field": "imm",
+   "value": 3000,
+   "per": {
+    "c4": 1
+   },
+   "why": "allocator 0x5bd30: cmp start, 3000"
+  },
+  {
+   "rva": "0x5bd67",
+   "field": "imm",
+   "value": 2999,
+   "per": {
+    "c4": 1
+   },
+   "why": "allocator 0x5bd30: cmp 2999 (full)"
+  },
+  {
+   "rva": "0x5bd7f",
+   "field": "imm",
+   "value": 3000,
+   "per": {
+    "c4": 1
+   },
+   "why": "allocator 0x5bd30: loop end 3000"
+  },
+  {
+   "rva": "0x5be84",
+   "field": "imm",
+   "value": 3000,
+   "per": {
+    "c4": 1
+   },
+   "why": "allocator 0x5be70: cmp start, 3000"
+  },
+  {
+   "rva": "0x5bea7",
+   "field": "imm",
+   "value": 2999,
+   "per": {
+    "c4": 1
+   },
+   "why": "allocator 0x5be70: cmp 2999 (full)"
+  },
+  {
+   "rva": "0x5bebf",
+   "field": "imm",
+   "value": 3000,
+   "per": {
+    "c4": 1
+   },
+   "why": "allocator 0x5be70: loop end 3000"
+  },
+  {
+   "rva": "0x5ef08",
+   "field": "imm",
+   "value": 3000,
+   "per": {
+    "c4": 1
+   },
+   "why": "loop over c4 entries i<3000"
+  },
+  {
+   "rva": "0x60b3c",
+   "field": "imm",
+   "value": 3000,
+   "per": {
+    "c4": 1
+   },
+   "why": "reset 0x60b20: memset 3000 entries of 0xc4"
+  },
+  {
+   "rva": "0x60b9b",
+   "field": "imm",
+   "value": 3000,
+   "per": {
+    "c4": 1
+   },
+   "why": "reset 0x60b20: [tab+4] = 3000 (qword store, [tab+8] = 0)"
+  },
+  {
+   "rva": "0x61f0c",
+   "field": "imm",
+   "value": 3000,
+   "per": {
+    "c4": 1
+   },
+   "why": "loop i<3000"
+  },
+  {
+   "rva": "0x61fc3",
+   "field": "imm",
+   "value": 3000,
+   "per": {
+    "c4": 1
+   },
+   "why": "loop i<3000"
+  },
+  {
+   "rva": "0x61fe0",
+   "field": "imm",
+   "value": 3000,
+   "per": {
+    "c4": 1
+   },
+   "why": "[0x459ae4] = 3000 (loop cursor end value)"
+  },
+  {
+   "rva": "0x62061",
+   "field": "imm",
+   "value": 3000,
+   "per": {
+    "c4": 1
+   },
+   "why": "loop i<3000"
+  },
+  {
+   "rva": "0x11f13b",
+   "field": "imm",
+   "value": 3000,
+   "per": {
+    "c4": 5
+   },
+   "why": "picture state init 0x11f0a0: r8d = 3000 = loop count of picture cache group B (units) AND group C (c4); both groups grow with c4 by PIC entries"
+  },
+  {
+   "rva": "0x5b1e2",
+   "field": "disp",
+   "value": 598020,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x5b1d0: mov dword ptr [rbx + 0x92004], eax base 0x1e57d10 -> 0x1ee9d14 (auto)"
+  },
+  {
+   "rva": "0x5b9ba",
+   "field": "disp",
+   "value": 588120,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x5b9a0: lea rbx, [rcx + 0x8f958] base 0x1e57d10 -> 0x1ee7668 (auto)"
+  },
+  {
+   "rva": "0x5b9ee",
+   "field": "disp",
+   "value": 588020,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x5b9a0: lea r9, [rsi + 0x8f8f4] base 0x1e57d10 -> 0x1ee7604 (auto)"
+  },
+  {
+   "rva": "0x5ba4c",
+   "field": "disp",
+   "value": 588028,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x5b9a0: mov dword ptr [rsi + rbp + 0x8f8fc], 2 base 0x1e57d10 -> 0x1ee760c (auto)"
+  },
+  {
+   "rva": "0x5ba57",
+   "field": "disp",
+   "value": 588074,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x5b9a0: mov word ptr [rsi + rbp + 0x8f92a], r13w base 0x1e57d10 -> 0x1ee763a (auto)"
+  },
+  {
+   "rva": "0x5ba60",
+   "field": "disp",
+   "value": 588032,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x5b9a0: mov word ptr [rsi + rbp + 0x8f900], r12w base 0x1e57d10 -> 0x1ee7610 (auto)"
+  },
+  {
+   "rva": "0x5ba69",
+   "field": "disp",
+   "value": 588036,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x5b9a0: mov word ptr [rsi + rbp + 0x8f904], r12w base 0x1e57d10 -> 0x1ee7614 (auto)"
+  },
+  {
+   "rva": "0x5ba72",
+   "field": "disp",
+   "value": 588034,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x5b9a0: mov word ptr [rsi + rbp + 0x8f902], r15w base 0x1e57d10 -> 0x1ee7612 (auto)"
+  },
+  {
+   "rva": "0x5ba7b",
+   "field": "disp",
+   "value": 588038,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x5b9a0: mov word ptr [rsi + rbp + 0x8f906], r15w base 0x1e57d10 -> 0x1ee7616 (auto)"
+  },
+  {
+   "rva": "0x5baa6",
+   "field": "disp",
+   "value": 588040,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x5b9a0: mov word ptr [rsi + rbp + 0x8f908], cx base 0x1e57d10 -> 0x1ee7618 (auto)"
+  },
+  {
+   "rva": "0x5bacb",
+   "field": "disp",
+   "value": 588048,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x5b9a0: mov word ptr [rsi + rbp + 0x8f910], cx base 0x1e57d10 -> 0x1ee7620 (auto)"
+  },
+  {
+   "rva": "0x5baf8",
+   "field": "disp",
+   "value": 588042,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x5b9a0: mov word ptr [rsi + rbp + 0x8f90a], ax base 0x1e57d10 -> 0x1ee761a (auto)"
+  },
+  {
+   "rva": "0x5bb24",
+   "field": "disp",
+   "value": 588050,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x5b9a0: mov word ptr [rsi + rbp + 0x8f912], cx base 0x1e57d10 -> 0x1ee7622 (auto)"
+  },
+  {
+   "rva": "0x5bb49",
+   "field": "disp",
+   "value": 588044,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x5b9a0: mov word ptr [rsi + rbp + 0x8f90c], ax base 0x1e57d10 -> 0x1ee761c (auto)"
+  },
+  {
+   "rva": "0x5bb62",
+   "field": "disp",
+   "value": 588052,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x5b9a0: mov word ptr [rsi + rbp + 0x8f914], r14w base 0x1e57d10 -> 0x1ee7624 (auto)"
+  },
+  {
+   "rva": "0x5bb6b",
+   "field": "disp",
+   "value": 588040,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x5b9a0: movsx ecx, word ptr [rsi + rbp + 0x8f908] base 0x1e57d10 -> 0x1ee7618 (auto)"
+  },
+  {
+   "rva": "0x5bb73",
+   "field": "disp",
+   "value": 588044,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x5b9a0: movzx edx, word ptr [rsi + rbp + 0x8f90c] base 0x1e57d10 -> 0x1ee761c (auto)"
+  },
+  {
+   "rva": "0x5bb9f",
+   "field": "disp",
+   "value": 588040,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x5b9a0: mov word ptr [rsi + rbp + 0x8f908], dx base 0x1e57d10 -> 0x1ee7618 (auto)"
+  },
+  {
+   "rva": "0x5bbbf",
+   "field": "disp",
+   "value": 588040,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x5b9a0: mov word ptr [rsi + rbp + 0x8f908], dx base 0x1e57d10 -> 0x1ee7618 (auto)"
+  },
+  {
+   "rva": "0x5bbcf",
+   "field": "disp",
+   "value": 588040,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x5b9a0: mov word ptr [rsi + rbp + 0x8f908], dx base 0x1e57d10 -> 0x1ee7618 (auto)"
+  },
+  {
+   "rva": "0x5bbd7",
+   "field": "disp",
+   "value": 588034,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x5b9a0: movsx r9d, word ptr [rsi + rbp + 0x8f902] base 0x1e57d10 -> 0x1ee7612 (auto)"
+  },
+  {
+   "rva": "0x5bbe5",
+   "field": "disp",
+   "value": 588032,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x5b9a0: movsx r8d, word ptr [rsi + rbp + 0x8f900] base 0x1e57d10 -> 0x1ee7610 (auto)"
+  },
+  {
+   "rva": "0x5bbf0",
+   "field": "disp",
+   "value": 588046,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x5b9a0: mov word ptr [rsi + rbp + 0x8f90e], ax base 0x1e57d10 -> 0x1ee761e (auto)"
+  },
+  {
+   "rva": "0x5bbf8",
+   "field": "disp",
+   "value": 588042,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x5b9a0: movsx eax, word ptr [rsi + rbp + 0x8f90a] base 0x1e57d10 -> 0x1ee761a (auto)"
+  },
+  {
+   "rva": "0x5bc04",
+   "field": "disp",
+   "value": 588056,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x5b9a0: mov word ptr [rsi + rbp + 0x8f918], r12w base 0x1e57d10 -> 0x1ee7628 (auto)"
+  },
+  {
+   "rva": "0x5bc0d",
+   "field": "disp",
+   "value": 588058,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x5b9a0: mov word ptr [rsi + rbp + 0x8f91a], r15w base 0x1e57d10 -> 0x1ee762a (auto)"
+  },
+  {
+   "rva": "0x5bc1f",
+   "field": "disp",
+   "value": 588054,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x5b9a0: mov word ptr [rsi + rbp + 0x8f916], ax base 0x1e57d10 -> 0x1ee7626 (auto)"
+  },
+  {
+   "rva": "0x5bc44",
+   "field": "disp",
+   "value": 588072,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x5b9a0: mov word ptr [rsi + rbp + 0x8f928], ax base 0x1e57d10 -> 0x1ee7638 (auto)"
+  },
+  {
+   "rva": "0x5bcc3",
+   "field": "disp",
+   "value": 588020,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x5b9a0: mov word ptr [rsi + rbp + 0x8f8f4], ax base 0x1e57d10 -> 0x1ee7604 (auto)"
+  },
+  {
+   "rva": "0x5bcd0",
+   "field": "disp",
+   "value": 588024,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x5b9a0: mov dword ptr [rsi + rbp + 0x8f8f8], edx base 0x1e57d10 -> 0x1ee7608 (auto)"
+  },
+  {
+   "rva": "0x5bcde",
+   "field": "disp",
+   "value": 588022,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x5b9a0: mov word ptr [rsi + rbp + 0x8f8f6], dx base 0x1e57d10 -> 0x1ee7606 (auto)"
+  },
+  {
+   "rva": "0x5eea3",
+   "field": "disp",
+   "value": 588020,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x5ee40: lea r9, [rdi + 0x8f8f4] base 0x1e57d10 -> 0x1ee7604 (auto)"
+  },
+  {
+   "rva": "0x60b65",
+   "field": "disp",
+   "value": 588020,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x60b20: lea rbx, [rdi + 0x8f8f4] base 0x1e57d10 -> 0x1ee7604 (auto)"
+  },
+  {
+   "rva": "0x61349",
+   "field": "disp",
+   "value": 588068,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-ptr-inferred:0x612f0: mov word ptr [r10 + 0x8f924], ax base 0x1e57d10 -> 0x1ee7634 (auto)"
+  },
+  {
+   "rva": "0x61356",
+   "field": "disp",
+   "value": 588070,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-ptr-inferred:0x612f0: mov word ptr [r10 + 0x8f926], cx base 0x1e57d10 -> 0x1ee7636 (auto)"
+  },
+  {
+   "rva": "0x6136a",
+   "field": "disp",
+   "value": 588066,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-ptr-inferred:0x612f0: mov word ptr [r10 + 0x8f922], ax base 0x1e57d10 -> 0x1ee7632 (auto)"
+  },
+  {
+   "rva": "0x61376",
+   "field": "disp",
+   "value": 588076,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-ptr-inferred:0x612f0: mov word ptr [r10 + 0x8f92c], di base 0x1e57d10 -> 0x1ee763c (auto)"
+  },
+  {
+   "rva": "0x61390",
+   "field": "disp",
+   "value": 588066,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-ptr-inferred:0x612f0: mov word ptr [r10 + 0x8f922], r11w base 0x1e57d10 -> 0x1ee7632 (auto)"
+  },
+  {
+   "rva": "0x6139c",
+   "field": "disp",
+   "value": 588076,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-ptr-inferred:0x612f0: mov word ptr [r10 + 0x8f92c], di base 0x1e57d10 -> 0x1ee763c (auto)"
+  },
+  {
+   "rva": "0x613c4",
+   "field": "disp",
+   "value": 588076,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-ptr-inferred:0x612f0: mov word ptr [r10 + 0x8f92c], di base 0x1e57d10 -> 0x1ee763c (auto)"
+  },
+  {
+   "rva": "0x613d1",
+   "field": "disp",
+   "value": 588060,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-ptr-inferred:0x612f0: mov word ptr [r10 + 0x8f91c], si base 0x1e57d10 -> 0x1ee762c (auto)"
+  },
+  {
+   "rva": "0x613d9",
+   "field": "disp",
+   "value": 588066,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-ptr-inferred:0x612f0: mov word ptr [r10 + 0x8f922], ax base 0x1e57d10 -> 0x1ee7632 (auto)"
+  },
+  {
+   "rva": "0x613f0",
+   "field": "disp",
+   "value": 588064,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-ptr-inferred:0x612f0: mov word ptr [r10 + 0x8f920], si base 0x1e57d10 -> 0x1ee7630 (auto)"
+  },
+  {
+   "rva": "0x61402",
+   "field": "disp",
+   "value": 588066,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-ptr-inferred:0x612f0: mov word ptr [r10 + 0x8f922], ax base 0x1e57d10 -> 0x1ee7632 (auto)"
+  },
+  {
+   "rva": "0x61414",
+   "field": "disp",
+   "value": 588076,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-ptr-inferred:0x612f0: mov word ptr [r10 + 0x8f92c], ax base 0x1e57d10 -> 0x1ee763c (auto)"
+  },
+  {
+   "rva": "0x61422",
+   "field": "disp",
+   "value": 588060,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-ptr-inferred:0x612f0: mov word ptr [r10 + 0x8f91c], di base 0x1e57d10 -> 0x1ee762c (auto)"
+  },
+  {
+   "rva": "0x61430",
+   "field": "disp",
+   "value": 588064,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-ptr-inferred:0x612f0: mov word ptr [r10 + 0x8f920], di base 0x1e57d10 -> 0x1ee7630 (auto)"
+  },
+  {
+   "rva": "0x61447",
+   "field": "disp",
+   "value": 588062,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-ptr-inferred:0x612f0: mov word ptr [r10 + 0x8f91e], ax base 0x1e57d10 -> 0x1ee762e (auto)"
+  },
+  {
+   "rva": "0x61679",
+   "field": "disp",
+   "value": 588074,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: movzx eax, word ptr [rsi + rdi + 0x8f92a] base 0x1e57d10 -> 0x1ee763a (auto)"
+  },
+  {
+   "rva": "0x61681",
+   "field": "disp",
+   "value": 588020,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: movsx rcx, word ptr [rsi + rcx + 0x8f8f4] base 0x1e57d10 -> 0x1ee7604 (auto)"
+  },
+  {
+   "rva": "0x61696",
+   "field": "disp",
+   "value": 588074,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: mov word ptr [rsi + rdi + 0x8f92a], ax base 0x1e57d10 -> 0x1ee763a (auto)"
+  },
+  {
+   "rva": "0x6174a",
+   "field": "disp",
+   "value": 588022,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: movsx ecx, word ptr [rsi + rdi + 0x8f8f6] base 0x1e57d10 -> 0x1ee7606 (auto)"
+  },
+  {
+   "rva": "0x61883",
+   "field": "disp",
+   "value": 588074,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: mov word ptr [rsi + rdi + 0x8f92a], ax base 0x1e57d10 -> 0x1ee763a (auto)"
+  },
+  {
+   "rva": "0x618d6",
+   "field": "disp",
+   "value": 588040,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: movsx ecx, word ptr [rsi + rdi + 0x8f908] base 0x1e57d10 -> 0x1ee7618 (auto)"
+  },
+  {
+   "rva": "0x618e4",
+   "field": "disp",
+   "value": 588044,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: movzx edx, word ptr [rsi + rdi + 0x8f90c] base 0x1e57d10 -> 0x1ee761c (auto)"
+  },
+  {
+   "rva": "0x61922",
+   "field": "disp",
+   "value": 588040,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: mov word ptr [rsi + rdi + 0x8f908], dx base 0x1e57d10 -> 0x1ee7618 (auto)"
+  },
+  {
+   "rva": "0x6198c",
+   "field": "disp",
+   "value": 588040,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: movzx edx, word ptr [rsi + rdi + 0x8f908] base 0x1e57d10 -> 0x1ee7618 (auto)"
+  },
+  {
+   "rva": "0x61994",
+   "field": "disp",
+   "value": 588046,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: movzx eax, word ptr [rsi + rdi + 0x8f90e] base 0x1e57d10 -> 0x1ee761e (auto)"
+  },
+  {
+   "rva": "0x6199f",
+   "field": "disp",
+   "value": 588040,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: mov word ptr [rsi + rdi + 0x8f908], dx base 0x1e57d10 -> 0x1ee7618 (auto)"
+  },
+  {
+   "rva": "0x619ac",
+   "field": "disp",
+   "value": 588042,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: inc word ptr [rsi + rdi + 0x8f90a] base 0x1e57d10 -> 0x1ee761a (auto)"
+  },
+  {
+   "rva": "0x619b8",
+   "field": "disp",
+   "value": 588042,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: dec word ptr [rsi + rdi + 0x8f90a] base 0x1e57d10 -> 0x1ee761a (auto)"
+  },
+  {
+   "rva": "0x619c0",
+   "field": "disp",
+   "value": 588042,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: movzx ecx, word ptr [rsi + rdi + 0x8f90a] base 0x1e57d10 -> 0x1ee761a (auto)"
+  },
+  {
+   "rva": "0x619ce",
+   "field": "disp",
+   "value": 588042,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: mov word ptr [rsi + rdi + 0x8f90a], r14w base 0x1e57d10 -> 0x1ee761a (auto)"
+  },
+  {
+   "rva": "0x619df",
+   "field": "disp",
+   "value": 588042,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: mov word ptr [rsi + rdi + 0x8f90a], r12w base 0x1e57d10 -> 0x1ee761a (auto)"
+  },
+  {
+   "rva": "0x619f1",
+   "field": "disp",
+   "value": 588046,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: mov word ptr [rsi + rdi + 0x8f90e], ax base 0x1e57d10 -> 0x1ee761e (auto)"
+  },
+  {
+   "rva": "0x619ff",
+   "field": "disp",
+   "value": 588046,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: mov word ptr [rsi + rdi + 0x8f90e], r8w base 0x1e57d10 -> 0x1ee761e (auto)"
+  },
+  {
+   "rva": "0x61a0d",
+   "field": "disp",
+   "value": 588046,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: movzx eax, word ptr [rsi + rdi + 0x8f90e] base 0x1e57d10 -> 0x1ee761e (auto)"
+  },
+  {
+   "rva": "0x61a18",
+   "field": "disp",
+   "value": 588040,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: mov word ptr [rsi + rdi + 0x8f908], dx base 0x1e57d10 -> 0x1ee7618 (auto)"
+  },
+  {
+   "rva": "0x61a25",
+   "field": "disp",
+   "value": 588042,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: inc word ptr [rsi + rdi + 0x8f90a] base 0x1e57d10 -> 0x1ee761a (auto)"
+  },
+  {
+   "rva": "0x61a31",
+   "field": "disp",
+   "value": 588042,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: dec word ptr [rsi + rdi + 0x8f90a] base 0x1e57d10 -> 0x1ee761a (auto)"
+  },
+  {
+   "rva": "0x61a39",
+   "field": "disp",
+   "value": 588042,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: movzx ecx, word ptr [rsi + rdi + 0x8f90a] base 0x1e57d10 -> 0x1ee761a (auto)"
+  },
+  {
+   "rva": "0x61a47",
+   "field": "disp",
+   "value": 588042,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: mov word ptr [rsi + rdi + 0x8f90a], r14w base 0x1e57d10 -> 0x1ee761a (auto)"
+  },
+  {
+   "rva": "0x61a58",
+   "field": "disp",
+   "value": 588042,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: mov word ptr [rsi + rdi + 0x8f90a], r12w base 0x1e57d10 -> 0x1ee761a (auto)"
+  },
+  {
+   "rva": "0x61a64",
+   "field": "disp",
+   "value": 588046,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: mov word ptr [rsi + rdi + 0x8f90e], ax base 0x1e57d10 -> 0x1ee761e (auto)"
+  },
+  {
+   "rva": "0x61a72",
+   "field": "disp",
+   "value": 588046,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: mov word ptr [rsi + rdi + 0x8f90e], r8w base 0x1e57d10 -> 0x1ee761e (auto)"
+  },
+  {
+   "rva": "0x61a7b",
+   "field": "disp",
+   "value": 588042,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: movsx eax, word ptr [rsi + rdi + 0x8f90a] base 0x1e57d10 -> 0x1ee761a (auto)"
+  },
+  {
+   "rva": "0x61aa4",
+   "field": "disp",
+   "value": 588048,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: movsx ecx, word ptr [rsi + rdi + 0x8f910] base 0x1e57d10 -> 0x1ee7620 (auto)"
+  },
+  {
+   "rva": "0x61ab6",
+   "field": "disp",
+   "value": 588052,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: add cx, word ptr [rsi + rdi + 0x8f914] base 0x1e57d10 -> 0x1ee7624 (auto)"
+  },
+  {
+   "rva": "0x61ac2",
+   "field": "disp",
+   "value": 588048,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: mov word ptr [rsi + rdi + 0x8f910], cx base 0x1e57d10 -> 0x1ee7620 (auto)"
+  },
+  {
+   "rva": "0x61aeb",
+   "field": "disp",
+   "value": 588048,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: mov word ptr [rsi + rdi + 0x8f910], cx base 0x1e57d10 -> 0x1ee7620 (auto)"
+  },
+  {
+   "rva": "0x61afb",
+   "field": "disp",
+   "value": 588048,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: mov word ptr [rsi + rdi + 0x8f910], cx base 0x1e57d10 -> 0x1ee7620 (auto)"
+  },
+  {
+   "rva": "0x61b03",
+   "field": "disp",
+   "value": 588050,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: movsx eax, word ptr [rsi + rdi + 0x8f912] base 0x1e57d10 -> 0x1ee7622 (auto)"
+  },
+  {
+   "rva": "0x61b26",
+   "field": "disp",
+   "value": 588032,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: add bx, word ptr [rsi + rdi + 0x8f900] base 0x1e57d10 -> 0x1ee7610 (auto)"
+  },
+  {
+   "rva": "0x61b2e",
+   "field": "disp",
+   "value": 588036,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: mov word ptr [rsi + rdi + 0x8f904], bx base 0x1e57d10 -> 0x1ee7614 (auto)"
+  },
+  {
+   "rva": "0x61b51",
+   "field": "disp",
+   "value": 588034,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: add ax, word ptr [rsi + rdi + 0x8f902] base 0x1e57d10 -> 0x1ee7612 (auto)"
+  },
+  {
+   "rva": "0x61b59",
+   "field": "disp",
+   "value": 588038,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: mov word ptr [rsi + rdi + 0x8f906], ax base 0x1e57d10 -> 0x1ee7616 (auto)"
+  },
+  {
+   "rva": "0x61ba0",
+   "field": "disp",
+   "value": 588032,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: movsx r8d, word ptr [rsi + rdi + 0x8f900] base 0x1e57d10 -> 0x1ee7610 (auto)"
+  },
+  {
+   "rva": "0x61ba9",
+   "field": "disp",
+   "value": 588056,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: movsx ecx, word ptr [rsi + rdi + 0x8f918] base 0x1e57d10 -> 0x1ee7628 (auto)"
+  },
+  {
+   "rva": "0x61bc3",
+   "field": "disp",
+   "value": 588058,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: movsx ecx, word ptr [rsi + rdi + 0x8f91a] base 0x1e57d10 -> 0x1ee762a (auto)"
+  },
+  {
+   "rva": "0x61bcb",
+   "field": "disp",
+   "value": 588034,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: movsx eax, word ptr [rsi + rdi + 0x8f902] base 0x1e57d10 -> 0x1ee7612 (auto)"
+  },
+  {
+   "rva": "0x61bdf",
+   "field": "disp",
+   "value": 588076,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: movzx eax, word ptr [rsi + rdi + 0x8f92c] base 0x1e57d10 -> 0x1ee763c (auto)"
+  },
+  {
+   "rva": "0x61bf0",
+   "field": "disp",
+   "value": 588054,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: movzx eax, word ptr [rsi + rdi + 0x8f916] base 0x1e57d10 -> 0x1ee7626 (auto)"
+  },
+  {
+   "rva": "0x61c00",
+   "field": "disp",
+   "value": 588054,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: mov word ptr [rsi + rdi + 0x8f916], ax base 0x1e57d10 -> 0x1ee7626 (auto)"
+  },
+  {
+   "rva": "0x61c2d",
+   "field": "disp",
+   "value": 588034,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: movsx eax, word ptr [rsi + rdi + 0x8f902] base 0x1e57d10 -> 0x1ee7612 (auto)"
+  },
+  {
+   "rva": "0x61c4e",
+   "field": "disp",
+   "value": 588054,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: mov word ptr [rsi + rdi + 0x8f916], r8w base 0x1e57d10 -> 0x1ee7626 (auto)"
+  },
+  {
+   "rva": "0x61ca0",
+   "field": "disp",
+   "value": 588034,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: movsx r9d, word ptr [rsi + rdi + 0x8f902] base 0x1e57d10 -> 0x1ee7612 (auto)"
+  },
+  {
+   "rva": "0x61ca9",
+   "field": "disp",
+   "value": 588032,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: movsx r8d, word ptr [rsi + rdi + 0x8f900] base 0x1e57d10 -> 0x1ee7610 (auto)"
+  },
+  {
+   "rva": "0x61cb6",
+   "field": "disp",
+   "value": 588056,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: mov word ptr [rsi + rdi + 0x8f918], dx base 0x1e57d10 -> 0x1ee7628 (auto)"
+  },
+  {
+   "rva": "0x61cd3",
+   "field": "disp",
+   "value": 588058,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: mov word ptr [rsi + rdi + 0x8f91a], ax base 0x1e57d10 -> 0x1ee762a (auto)"
+  },
+  {
+   "rva": "0x61cee",
+   "field": "disp",
+   "value": 588072,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: mov word ptr [rsi + rdi + 0x8f928], cx base 0x1e57d10 -> 0x1ee7638 (auto)"
+  },
+  {
+   "rva": "0x61cfb",
+   "field": "disp",
+   "value": 588072,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: dec word ptr [rsi + rdi + 0x8f928] base 0x1e57d10 -> 0x1ee7638 (auto)"
+  },
+  {
+   "rva": "0x61d03",
+   "field": "disp",
+   "value": 588072,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: cmp word ptr [rsi + rdi + 0x8f928], 0 base 0x1e57d10 -> 0x1ee7638 (auto)"
+  },
+  {
+   "rva": "0x61d1a",
+   "field": "disp",
+   "value": 588076,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: mov word ptr [rsi + rdi + 0x8f92c], ax base 0x1e57d10 -> 0x1ee763c (auto)"
+  },
+  {
+   "rva": "0x61d22",
+   "field": "disp",
+   "value": 588066,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: movzx eax, word ptr [rsi + rdi + 0x8f922] base 0x1e57d10 -> 0x1ee7632 (auto)"
+  },
+  {
+   "rva": "0x61d2a",
+   "field": "disp",
+   "value": 588072,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: mov word ptr [rsi + rdi + 0x8f928], cx base 0x1e57d10 -> 0x1ee7638 (auto)"
+  },
+  {
+   "rva": "0x61d41",
+   "field": "disp",
+   "value": 588068,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: add r8w, word ptr [rsi + rdi + 0x8f924] base 0x1e57d10 -> 0x1ee7634 (auto)"
+  },
+  {
+   "rva": "0x61d4a",
+   "field": "disp",
+   "value": 588032,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: mov word ptr [rsi + rdi + 0x8f900], r8w base 0x1e57d10 -> 0x1ee7610 (auto)"
+  },
+  {
+   "rva": "0x61d5e",
+   "field": "disp",
+   "value": 588070,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: movzx eax, word ptr [rsi + rdi + 0x8f926] base 0x1e57d10 -> 0x1ee7636 (auto)"
+  },
+  {
+   "rva": "0x61d66",
+   "field": "disp",
+   "value": 588034,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: add word ptr [rsi + rdi + 0x8f902], ax base 0x1e57d10 -> 0x1ee7612 (auto)"
+  },
+  {
+   "rva": "0x61d79",
+   "field": "disp",
+   "value": 588064,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: movzx edx, word ptr [rsi + rdi + 0x8f920] base 0x1e57d10 -> 0x1ee7630 (auto)"
+  },
+  {
+   "rva": "0x61d86",
+   "field": "disp",
+   "value": 588070,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: movzx eax, word ptr [rsi + rdi + 0x8f926] base 0x1e57d10 -> 0x1ee7636 (auto)"
+  },
+  {
+   "rva": "0x61d8e",
+   "field": "disp",
+   "value": 588034,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: add word ptr [rsi + rdi + 0x8f902], ax base 0x1e57d10 -> 0x1ee7612 (auto)"
+  },
+  {
+   "rva": "0x61d96",
+   "field": "disp",
+   "value": 588068,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: add r8w, word ptr [rsi + rdi + 0x8f924] base 0x1e57d10 -> 0x1ee7634 (auto)"
+  },
+  {
+   "rva": "0x61d9f",
+   "field": "disp",
+   "value": 588062,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: movzx eax, word ptr [rsi + rdi + 0x8f91e] base 0x1e57d10 -> 0x1ee762e (auto)"
+  },
+  {
+   "rva": "0x61daa",
+   "field": "disp",
+   "value": 588032,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: mov word ptr [rsi + rdi + 0x8f900], r8w base 0x1e57d10 -> 0x1ee7610 (auto)"
+  },
+  {
+   "rva": "0x61db3",
+   "field": "disp",
+   "value": 588064,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: mov word ptr [rsi + rdi + 0x8f920], ax base 0x1e57d10 -> 0x1ee7630 (auto)"
+  },
+  {
+   "rva": "0x61dc9",
+   "field": "disp",
+   "value": 588032,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: add word ptr [rsi + rdi + 0x8f900], cx base 0x1e57d10 -> 0x1ee7610 (auto)"
+  },
+  {
+   "rva": "0x61dd1",
+   "field": "disp",
+   "value": 588060,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: movzx eax, word ptr [rsi + rdi + 0x8f91c] base 0x1e57d10 -> 0x1ee762c (auto)"
+  },
+  {
+   "rva": "0x61ddc",
+   "field": "disp",
+   "value": 588064,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: mov word ptr [rsi + rdi + 0x8f920], ax base 0x1e57d10 -> 0x1ee7630 (auto)"
+  },
+  {
+   "rva": "0x61dec",
+   "field": "disp",
+   "value": 588064,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: movzx ecx, word ptr [rsi + rdi + 0x8f920] base 0x1e57d10 -> 0x1ee7630 (auto)"
+  },
+  {
+   "rva": "0x61df4",
+   "field": "disp",
+   "value": 588070,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: movzx eax, word ptr [rsi + rdi + 0x8f926] base 0x1e57d10 -> 0x1ee7636 (auto)"
+  },
+  {
+   "rva": "0x61dfc",
+   "field": "disp",
+   "value": 588034,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: add word ptr [rsi + rdi + 0x8f902], ax base 0x1e57d10 -> 0x1ee7612 (auto)"
+  },
+  {
+   "rva": "0x61e09",
+   "field": "disp",
+   "value": 588068,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: add r8w, word ptr [rsi + rdi + 0x8f924] base 0x1e57d10 -> 0x1ee7634 (auto)"
+  },
+  {
+   "rva": "0x61e12",
+   "field": "disp",
+   "value": 588062,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: add cx, word ptr [rsi + rdi + 0x8f91e] base 0x1e57d10 -> 0x1ee762e (auto)"
+  },
+  {
+   "rva": "0x61e1a",
+   "field": "disp",
+   "value": 588032,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: mov word ptr [rsi + rdi + 0x8f900], r8w base 0x1e57d10 -> 0x1ee7610 (auto)"
+  },
+  {
+   "rva": "0x61e25",
+   "field": "disp",
+   "value": 588060,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: add cx, word ptr [rsi + rdi + 0x8f91c] base 0x1e57d10 -> 0x1ee762c (auto)"
+  },
+  {
+   "rva": "0x61e2d",
+   "field": "disp",
+   "value": 588064,
+   "per": {
+    "c4": 196
+   },
+   "why": "rel rel-this:0x61660: mov word ptr [rsi + rdi + 0x8f920], cx base 0x1e57d10 -> 0x1ee7630 (auto)"
+  },
+  {
+   "rva": "0x11f17e",
+   "field": "disp",
+   "value": -6002,
+   "per": {
+    "c4": -10
+   },
+   "why": "picture init group B: mov [rax-0x1772] = word list a[i-1] relative to word list b[i]: distance 2*3000+2 grows by 2*PIC per additional c4 entry (auto value replaced)"
+  },
+  {
+   "rva": "0x11f1ee",
+   "field": "disp",
+   "value": -6002,
+   "per": {
+    "c4": -10
+   },
+   "why": "picture init group C: same distance -(2*3000+2) (auto value replaced)"
+  },
+  {
+   "rva": "0xae003",
+   "field": "imm",
+   "value": 200,
+   "per": {
+    "org": "200/2000"
+   },
+   "why": "plant spreading ladder threshold 200 scaled with the plant limit"
+  },
+  {
+   "rva": "0xae016",
+   "field": "imm",
+   "value": 300,
+   "per": {
+    "org": "300/2000"
+   },
+   "why": "plant spreading ladder threshold 300 scaled with the plant limit"
+  },
+  {
+   "rva": "0xae029",
+   "field": "imm",
+   "value": 400,
+   "per": {
+    "org": "400/2000"
+   },
+   "why": "plant spreading ladder threshold 400 scaled with the plant limit"
+  },
+  {
+   "rva": "0xae03c",
+   "field": "imm",
+   "value": 600,
+   "per": {
+    "org": "600/2000"
+   },
+   "why": "plant spreading ladder threshold 600 scaled with the plant limit"
+  },
+  {
+   "rva": "0xae04f",
+   "field": "imm",
+   "value": 800,
+   "per": {
+    "org": "800/2000"
+   },
+   "why": "plant spreading ladder threshold 800 scaled with the plant limit"
+  },
+  {
+   "rva": "0xae062",
+   "field": "imm",
+   "value": 1000,
+   "per": {
+    "org": "1000/2000"
+   },
+   "why": "plant spreading ladder threshold 1000 scaled with the plant limit"
+  },
+  {
+   "rva": "0xae075",
+   "field": "imm",
+   "value": 1200,
+   "per": {
+    "org": "1200/2000"
+   },
+   "why": "plant spreading ladder threshold 1200 scaled with the plant limit"
+  },
+  {
+   "rva": "0xae088",
+   "field": "imm",
+   "value": 1400,
+   "per": {
+    "org": "1400/2000"
+   },
+   "why": "plant spreading ladder threshold 1400 scaled with the plant limit"
+  },
+  {
+   "rva": "0xae09b",
+   "field": "imm",
+   "value": 1600,
+   "per": {
+    "org": "1600/2000"
+   },
+   "why": "plant spreading ladder threshold 1600 scaled with the plant limit"
+  },
+  {
+   "rva": "0xae0b0",
+   "field": "imm",
+   "value": 1800,
+   "per": {
+    "org": "1800/2000"
+   },
+   "why": "plant spreading ladder threshold 1800 scaled with the plant limit"
+  },
+  {
+   "rva": "0xb2d1d",
+   "field": "imm",
+   "value": 1500,
+   "per": {
+    "grp": 1
+   },
+   "why": "loop over grp entries i<1500 (Crusader 0x10cc55 cmp r8d,4500: same loop, not aligned by the matcher)"
+  },
+  {
+   "rva": "0xb2dd6",
+   "field": "imm",
+   "value": 1500,
+   "per": {
+    "grp": 1
+   },
+   "why": "loop over grp entries i<1500 (Crusader 0x10cd00)"
+  },
+  {
+   "rva": "0xb2f1e",
+   "field": "imm",
+   "value": 1500,
+   "per": {
+    "grp": 1
+   },
+   "why": "loop over grp entries i<1500 (Crusader 0x10ce5d)"
+  },
+  {
+   "rva": "0xb31ef",
+   "field": "imm",
+   "value": 1500,
+   "per": {
+    "grp": 1
+   },
+   "why": "loop over grp entries i<1500 (Crusader 0x10d17f)"
+  },
+  {
+   "rva": "0xb34e0",
+   "field": "imm",
+   "value": 1500,
+   "per": {
+    "grp": 1
+   },
+   "why": "loop over grp entries i<1500 (Crusader 0x10d474)"
+  },
+  {
+   "rva": "0xb36e2",
+   "field": "imm",
+   "value": 1500,
+   "per": {
+    "grp": 1
+   },
+   "why": "loop over grp entries i<1500 (Crusader 0x10d672)"
+  },
+  {
+   "rva": "0xb4c58",
+   "field": "imm",
+   "value": 1499,
+   "per": {
+    "grp": 1
+   },
+   "why": "1499-iteration loop over grp entries 1..1499 (Crusader 0x10f291 4499)"
+  },
+  {
+   "rva": "0xb700d",
+   "field": "imm",
+   "value": 1499,
+   "per": {
+    "grp": 1
+   },
+   "why": "1499-iteration loop over grp entries (Crusader 0x11277d 4499)"
+  },
+  {
+   "rva": "0xb8bc6",
+   "field": "imm",
+   "value": 1500,
+   "per": {
+    "grp": 1
+   },
+   "why": "loop over grp entries i<1500 (Crusader 0x114e36)"
+  },
+  {
+   "rva": "0xb90af",
+   "field": "imm",
+   "value": 1499,
+   "per": {
+    "grp": 1
+   },
+   "why": "1499-iteration loop over grp entries (Crusader 0x11534f 4499)"
+  },
+  {
+   "rva": "0xb9205",
+   "field": "imm",
+   "value": 1500,
+   "per": {
+    "grp": 1
+   },
+   "why": "loop over grp entries i<1500 (Crusader 0x1154a5)"
+  },
+  {
+   "rva": "0xb927c",
+   "field": "imm",
+   "value": 1500,
+   "per": {
+    "grp": 1
+   },
+   "why": "loop over grp entries i<1500 (Crusader 0x115525)"
+  },
+  {
+   "rva": "0xb941a",
+   "field": "imm",
+   "value": 1500,
+   "per": {
+    "grp": 1
+   },
+   "why": "loop over grp entries i<1500 (Crusader 0x1156ca)"
+  },
+  {
+   "rva": "0xb96cc",
+   "field": "imm",
+   "value": 1500,
+   "per": {
+    "grp": 1
+   },
+   "why": "loop over grp entries i<1500 (Crusader 0x11599c)"
+  },
+  {
+   "rva": "0xb9d95",
+   "field": "imm",
+   "value": 1500,
+   "per": {
+    "grp": 1
+   },
+   "why": "loop over grp entries i<1500 (Crusader 0x1163b1)"
+  },
+  {
+   "rva": "0xba979",
+   "field": "imm",
+   "value": 1500,
+   "per": {
+    "grp": 1
+   },
+   "why": "loop over grp entries i<1500, cursor static 0x484378 (Crusader 0x1176ee)"
+  },
+  {
+   "rva": "0xbc17a",
+   "field": "imm",
+   "value": 1500,
+   "per": {
+    "grp": 1
+   },
+   "why": "allocator 0xbc130: free-slot search i<1500, returns 0 when full (Crusader 0x119c4a)"
+  },
+  {
+   "rva": "0xbd7bc",
+   "field": "imm",
+   "value": 1500,
+   "per": {
+    "grp": 1
+   },
+   "why": "per-tick update loop 1..1499 calling 0xbb840 (Crusader 0x11b35c)"
+  },
+  {
+   "rva": "0xbef8c",
+   "field": "imm",
+   "value": 1499,
+   "per": {
+    "grp": 1
+   },
+   "why": "top-down allocator: start index 1499 (Crusader 0x11d21c 4499)"
+  },
+  {
+   "rva": "0xbf05d",
+   "field": "imm",
+   "value": 1500,
+   "per": {
+    "grp": 1
+   },
+   "why": "top-down allocator: 1500 - k, stays above 0x1f0 (Crusader 0x11d2ed 4500, 0x1f0 unchanged there too)"
+  },
+  {
+   "rva": "0xc0027",
+   "field": "imm",
+   "value": 1499,
+   "per": {
+    "grp": 1
+   },
+   "why": "1499-iteration loop over grp entries (Crusader 0x11e737 4499)"
+  },
+  {
+   "rva": "0xc3083",
+   "field": "imm",
+   "value": 1500,
+   "per": {
+    "grp": 1
+   },
+   "why": "reset 0xc3030 (pre-load and new map): loop over all entries i<1500 (Crusader 0x122293)"
+  },
+  {
+   "rva": "0xc5cd7",
+   "field": "imm",
+   "value": 1500,
+   "per": {
+    "grp": 1
+   },
+   "why": "loop over grp entries i<1500 (Crusader 0x126357)"
+  },
+  {
+   "rva": "0xc5d42",
+   "field": "imm",
+   "value": 1500,
+   "per": {
+    "grp": 1
+   },
+   "why": "loop over grp entries i<1500 (cmp r9; Crusader 0x1263c2)"
+  },
+  {
+   "rva": "0xc5e7b",
+   "field": "imm",
+   "value": 1499,
+   "per": {
+    "grp": 1
+   },
+   "why": "1499-iteration dump loop over grp entries 1..1499 (no Crusader counterpart; entry pointer walk 0x2bc)"
+  },
+  {
+   "rva": "0xc6044",
+   "field": "imm",
+   "value": 1500,
+   "per": {
+    "grp": 1
+   },
+   "why": "loop over grp entries i<1500 (Crusader 0x126714)"
+  },
+  {
+   "rva": "0xc60a3",
+   "field": "imm",
+   "value": 1500,
+   "per": {
+    "grp": 1
+   },
+   "why": "loop over grp entries i<1500 (Crusader 0x126773)"
+  },
+  {
+   "rva": "0x11cdf0",
+   "field": "imm",
+   "value": 1499,
+   "per": {
+    "grp": 1
+   },
+   "why": "return data tribes_limit = 1499 (short in Unity, display only; Crusader 0x1a1017 4499)"
+  }
+ ],
+ "data": [
+  {
+   "rva": "0x38f4a4",
+   "size": 4,
+   "value": 312000,
+   "per": {
+    "org": 156
+   },
+   "why": "dir entry 27 size"
+  },
+  {
+   "rva": "0x38f48c",
+   "size": 4,
+   "value": 1424000,
+   "per": {
+    "bld": 712
+   },
+   "why": "dir entry 26 size"
+  },
+  {
+   "rva": "0x38f51c",
+   "size": 4,
+   "value": 588000,
+   "per": {
+    "c4": 196
+   },
+   "why": "directory entry 0x38f510: c4 section size 3000*196 -> entries*196"
+  },
+  {
+   "rva": "0x38f564",
+   "size": 4,
+   "value": 1050000,
+   "per": {
+    "grp": 700
+   },
+   "why": "directory entry 0x38f558 (grp table): size 1500*700 -> entries*700"
+  }
+ ],
+ "set": [
+  {
+   "rva": "0x38f4aa",
+   "size": 2,
+   "old": 1014,
+   "new": 3014,
+   "when": "org",
+   "why": "dir entry 27 id"
+  },
+  {
+   "rva": "0x38f59a",
+   "size": 2,
+   "old": 1027,
+   "new": 1014,
+   "when": "org",
+   "why": "dir entry 37 id -> load-only alias of the old org section"
+  },
+  {
+   "rva": "0x38f594",
+   "size": 4,
+   "old": 293136,
+   "new": 312000,
+   "when": "org",
+   "why": "dir entry 37 size (informative)"
+  },
+  {
+   "rva": "0x38f492",
+   "size": 2,
+   "old": 2013,
+   "new": 3013,
+   "when": "bld",
+   "why": "dir entry 26 id"
+  },
+  {
+   "rva": "0x38f47a",
+   "size": 2,
+   "old": 1013,
+   "new": 2013,
+   "when": "bld",
+   "why": "dir entry 25 id -> alias of the old section"
+  },
+  {
+   "rva": "0x38f470",
+   "size": 4,
+   "old": 0,
+   "new": 1,
+   "when": "bld",
+   "why": "dir entry 25 load-only"
+  },
+  {
+   "rva": "0x38f522",
+   "size": 2,
+   "old": 2025,
+   "new": 3025,
+   "when": "c4",
+   "why": "raised c4 section gets a new id: old engines skip it"
+  },
+  {
+   "rva": "0x38f50a",
+   "size": 2,
+   "old": 1025,
+   "new": 2025,
+   "when": "c4",
+   "why": "entry 0x38f4f8 becomes the load-only alias of id 2025 (old files)"
+  },
+  {
+   "rva": "0x38f500",
+   "size": 4,
+   "old": 0,
+   "new": 1,
+   "when": "c4",
+   "why": "load-only (not written)"
+  },
+  {
+   "rva": "0x38f504",
+   "size": 4,
+   "old": 392000,
+   "new": 588000,
+   "when": "c4",
+   "why": "old full size"
+  },
+  {
+   "rva": "0x38f56a",
+   "size": 2,
+   "old": 2016,
+   "new": 3016,
+   "when": "grp",
+   "why": "raised grp section gets a new id: non-raised engines skip it"
+  },
+  {
+   "rva": "0x38f4da",
+   "size": 2,
+   "old": 1015,
+   "new": 2016,
+   "when": "grp",
+   "why": "entry 0x38f4c8 (legacy units 1015, same pointer as 2015, only needed for pre-DE format maps (versions 152..158), which never reach a big-map engine) becomes the load-only alias of id 2016 (old files)"
+  },
+  {
+   "rva": "0x38f4d0",
+   "size": 4,
+   "old": 0,
+   "new": 1,
+   "when": "grp",
+   "why": "load-only (not written)"
+  },
+  {
+   "rva": "0x38f4d4",
+   "size": 4,
+   "old": 1566000,
+   "new": 1050000,
+   "when": "grp",
+   "why": "old full size of the grp table (informative)"
+  }
+ ],
+ "reloc": [
+  {
+   "rva": "0x38f588",
+   "target": "0x1f82798",
+   "when": "org",
+   "why": "dir entry 37 pointer -> org table"
+  },
+  {
+   "rva": "0x38f4c8",
+   "target": "0x2c4aaa8",
+   "when": "grp",
+   "why": "alias entry pointer -> grp table"
+  }
+ ],
+ "save_buffer": {
+  "per": {
+   "org": 156,
+   "bld": 712,
+   "c4": 196,
+   "grp": 700
+  }
+ }
+}

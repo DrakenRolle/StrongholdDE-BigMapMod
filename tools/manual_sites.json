@@ -1,0 +1,274 @@
+[
+  {
+    "rva": "0x11ecf7",
+    "field": "imm",
+    "base": "0x597ca0",
+    "why": "frame start of the record emitter (0x11eca0): 'mov reg, offset ; add reg, this' selects the list of objects drawn in this frame. Left unrelocated, the ids go into the tile hash cache and the delete sweep (0x119f50) sends 'delete id -1' for every drawn object in every tick while real deletes are lost. Found 2026-12-03."
+  },
+  {
+    "rva": "0x11ed05",
+    "field": "imm",
+    "base": "0x597ca0",
+    "why": "frame start of the record emitter (0x11eca0): 'mov reg, offset ; add reg, this' selects the list of objects drawn in this frame. Left unrelocated, the ids go into the tile hash cache and the delete sweep (0x119f50) sends 'delete id -1' for every drawn object in every tick while real deletes are lost. Found 2026-12-03."
+  },
+  {
+    "rva": "0x11ed30",
+    "field": "imm",
+    "base": "0x597ca0",
+    "why": "frame start of the record emitter (0x11eca0): 'mov reg, offset ; add reg, this' selects the list of objects drawn in this frame. Left unrelocated, the ids go into the tile hash cache and the delete sweep (0x119f50) sends 'delete id -1' for every drawn object in every tick while real deletes are lost. Found 2026-12-03."
+  },
+  {
+    "rva": "0x11ed3e",
+    "field": "imm",
+    "base": "0x597ca0",
+    "why": "frame start of the record emitter (0x11eca0): 'mov reg, offset ; add reg, this' selects the list of objects drawn in this frame. Left unrelocated, the ids go into the tile hash cache and the delete sweep (0x119f50) sends 'delete id -1' for every drawn object in every tick while real deletes are lost. Found 2026-12-03."
+  },
+  {
+    "rva": "0x11ed66",
+    "field": "imm",
+    "base": "0x597ca0",
+    "why": "frame start of the record emitter (0x11eca0): 'mov reg, offset ; add reg, this' selects the list of objects drawn in this frame. Left unrelocated, the ids go into the tile hash cache and the delete sweep (0x119f50) sends 'delete id -1' for every drawn object in every tick while real deletes are lost. Found 2026-12-03."
+  },
+  {
+    "rva": "0x11ed74",
+    "field": "imm",
+    "base": "0x597ca0",
+    "why": "frame start of the record emitter (0x11eca0): 'mov reg, offset ; add reg, this' selects the list of objects drawn in this frame. Left unrelocated, the ids go into the tile hash cache and the delete sweep (0x119f50) sends 'delete id -1' for every drawn object in every tick while real deletes are lost. Found 2026-12-03."
+  },
+  {
+    "rva": "0x11ed9c",
+    "field": "imm",
+    "base": "0x597ca0",
+    "why": "frame start of the record emitter (0x11eca0): 'mov reg, offset ; add reg, this' selects the list of objects drawn in this frame. Left unrelocated, the ids go into the tile hash cache and the delete sweep (0x119f50) sends 'delete id -1' for every drawn object in every tick while real deletes are lost. Found 2026-12-03."
+  },
+  {
+    "rva": "0x11edaa",
+    "field": "imm",
+    "base": "0x597ca0",
+    "why": "frame start of the record emitter (0x11eca0): 'mov reg, offset ; add reg, this' selects the list of objects drawn in this frame. Left unrelocated, the ids go into the tile hash cache and the delete sweep (0x119f50) sends 'delete id -1' for every drawn object in every tick while real deletes are lost. Found 2026-12-03."
+  },
+  {
+    "rva": "0x11edd2",
+    "field": "imm",
+    "base": "0x597ca0",
+    "why": "frame start of the record emitter (0x11eca0): 'mov reg, offset ; add reg, this' selects the list of objects drawn in this frame. Left unrelocated, the ids go into the tile hash cache and the delete sweep (0x119f50) sends 'delete id -1' for every drawn object in every tick while real deletes are lost. Found 2026-12-03."
+  },
+  {
+    "rva": "0x11ede0",
+    "field": "imm",
+    "base": "0x597ca0",
+    "why": "frame start of the record emitter (0x11eca0): 'mov reg, offset ; add reg, this' selects the list of objects drawn in this frame. Left unrelocated, the ids go into the tile hash cache and the delete sweep (0x119f50) sends 'delete id -1' for every drawn object in every tick while real deletes are lost. Found 2026-12-03."
+  },
+  {
+    "rva": "0x11ee08",
+    "field": "imm",
+    "base": "0x597ca0",
+    "why": "frame start of the record emitter (0x11eca0): 'mov reg, offset ; add reg, this' selects the list of objects drawn in this frame. Left unrelocated, the ids go into the tile hash cache and the delete sweep (0x119f50) sends 'delete id -1' for every drawn object in every tick while real deletes are lost. Found 2026-12-03."
+  },
+  {
+    "rva": "0x11ee16",
+    "field": "imm",
+    "base": "0x597ca0",
+    "why": "frame start of the record emitter (0x11eca0): 'mov reg, offset ; add reg, this' selects the list of objects drawn in this frame. Left unrelocated, the ids go into the tile hash cache and the delete sweep (0x119f50) sends 'delete id -1' for every drawn object in every tick while real deletes are lost. Found 2026-12-03."
+  },
+  {
+    "rva": "0x12a95",
+    "field": "imm",
+    "base": "0x2254c00",
+    "why": "member of the game state object behind map arrays; the base register is set by a lea with an index (or reused across branches), which the data flow analysis did not follow. Found by tools/unres6.py, 2026-12-03."
+  },
+  {
+    "rva": "0x2c26c",
+    "field": "imm",
+    "base": "0x2254c00",
+    "why": "member of the game state object behind map arrays; the base register is set by a lea with an index (or reused across branches), which the data flow analysis did not follow. Found by tools/unres6.py, 2026-12-03."
+  },
+  {
+    "rva": "0x2779a",
+    "field": "disp",
+    "base": "0x2254c00",
+    "why": "member of the game state object behind map arrays; the base register is set by a lea with an index (or reused across branches), which the data flow analysis did not follow. Found by tools/unres6.py, 2026-12-03."
+  },
+  {
+    "rva": "0x3db2d",
+    "field": "disp",
+    "base": "0x2254c00",
+    "why": "member of the game state object behind map arrays; the base register is set by a lea with an index (or reused across branches), which the data flow analysis did not follow. Found by tools/unres6.py, 2026-12-03."
+  },
+  {
+    "rva": "0x3db5b",
+    "field": "disp",
+    "base": "0x2254c00",
+    "why": "member of the game state object behind map arrays; the base register is set by a lea with an index (or reused across branches), which the data flow analysis did not follow. Found by tools/unres6.py, 2026-12-03."
+  },
+  {
+    "rva": "0x3db70",
+    "field": "disp",
+    "base": "0x2254c00",
+    "why": "member of the game state object behind map arrays; the base register is set by a lea with an index (or reused across branches), which the data flow analysis did not follow. Found by tools/unres6.py, 2026-12-03."
+  },
+  {
+    "rva": "0x5c769",
+    "field": "disp",
+    "base": "0x2254c00",
+    "why": "member of the game state object behind map arrays; the base register is set by a lea with an index (or reused across branches), which the data flow analysis did not follow. Found by tools/unres6.py, 2026-12-03."
+  },
+  {
+    "rva": "0xc2bf5",
+    "field": "disp",
+    "base": "0x2254c00",
+    "why": "member of the game state object behind map arrays; the base register is set by a lea with an index (or reused across branches), which the data flow analysis did not follow. Found by tools/unres6.py, 2026-12-03."
+  },
+  {
+    "rva": "0xe13f4",
+    "field": "disp",
+    "base": "0x2254c00",
+    "why": "member of the game state object behind map arrays; the base register is set by a lea with an index (or reused across branches), which the data flow analysis did not follow. Found by tools/unres6.py, 2026-12-03."
+  },
+  {
+    "rva": "0xe58cc",
+    "field": "disp",
+    "base": "0x2254c00",
+    "why": "member of the game state object behind map arrays; the base register is set by a lea with an index (or reused across branches), which the data flow analysis did not follow. Found by tools/unres6.py, 2026-12-03."
+  },
+  {
+    "rva": "0xe58e3",
+    "field": "disp",
+    "base": "0x2254c00",
+    "why": "member of the game state object behind map arrays; the base register is set by a lea with an index (or reused across branches), which the data flow analysis did not follow. Found by tools/unres6.py, 2026-12-03."
+  },
+  {
+    "rva": "0x10137",
+    "field": "imm",
+    "base": "0x2ee7070",
+    "why": "save/load section handler: stream object + index*500 + 0xf58d8 (member of the game state object behind map arrays; the base register is set by a lea with an index (or reused across branches), which the data flow analysis did not follow. Found by tools/unres6.py, 2026-12-03.)"
+  },
+  {
+    "rva": "0xa453f",
+    "field": "disp",
+    "base": "0x1e103f0",
+    "why": "member of the game state object behind map arrays; the base register is set by a lea with an index (or reused across branches), which the data flow analysis did not follow. Found by tools/unres6.py, 2026-12-03."
+  },
+  {
+    "rva": "0xc4203",
+    "field": "disp",
+    "base": "0x2c4aa80",
+    "why": "sort loop comparing entry i with entry i+1 (fields +4/+6 of the array at +0x13fd58). member of the game state object behind map arrays; the base register is set by a lea with an index (or reused across branches), which the data flow analysis did not follow. Found by tools/unres6.py, 2026-12-03."
+  },
+  {
+    "rva": "0xc421b",
+    "field": "disp",
+    "base": "0x2c4aa80",
+    "why": "sort loop comparing entry i with entry i+1 (fields +4/+6 of the array at +0x13fd58). member of the game state object behind map arrays; the base register is set by a lea with an index (or reused across branches), which the data flow analysis did not follow. Found by tools/unres6.py, 2026-12-03."
+  },
+  {
+    "rva": "0xc4236",
+    "field": "disp",
+    "base": "0x2c4aa80",
+    "why": "sort loop comparing entry i with entry i+1 (fields +4/+6 of the array at +0x13fd58). member of the game state object behind map arrays; the base register is set by a lea with an index (or reused across branches), which the data flow analysis did not follow. Found by tools/unres6.py, 2026-12-03."
+  },
+  {
+    "rva": "0xc4246",
+    "field": "disp",
+    "base": "0x2c4aa80",
+    "why": "sort loop comparing entry i with entry i+1 (fields +4/+6 of the array at +0x13fd58). member of the game state object behind map arrays; the base register is set by a lea with an index (or reused across branches), which the data flow analysis did not follow. Found by tools/unres6.py, 2026-12-03."
+  },
+  {
+    "rva": "0xe0c16",
+    "field": "disp",
+    "base": "0x2254c00",
+    "replaces": true,
+    "why": "movzx ecx, byte [rax + REG + 0x428370] in the AI state code of unit type 23 crossbowman (fn 0xe0350): REG holds the map object 0x2254c00 (lea REG, [rip -> 0x2254c00] on all paths), rax the unit's tile index (dword unit+0x640); the byte array is 0x267cf70 (BFS distance per tile written by 0x8a090, the same field as 0x3ac0e/0x8a194). The finder grouped the operand by its BASE register rax (unit pointers elsewhere in the function) and took the unit object 0x293f320 (A 0x2d67690): every big engine read another array here. Static proof (reaching definitions over all paths, two independent tools: r2_sites sflow, r2_sites_check rdef); the same instruction pattern was executed at 0xe268d and 0xe5a2f. 2026-12-06"
+  },
+  {
+    "rva": "0xe0c91",
+    "field": "disp",
+    "base": "0x2254c00",
+    "replaces": true,
+    "why": "movzx ecx, byte [rax + REG + 0x428370] in the AI state code of unit type 23 crossbowman (fn 0xe0350): REG holds the map object 0x2254c00 (lea REG, [rip -> 0x2254c00] on all paths), rax the unit's tile index (dword unit+0x640); the byte array is 0x267cf70 (BFS distance per tile written by 0x8a090, the same field as 0x3ac0e/0x8a194). The finder grouped the operand by its BASE register rax (unit pointers elsewhere in the function) and took the unit object 0x293f320 (A 0x2d67690): every big engine read another array here. Static proof (reaching definitions over all paths, two independent tools: r2_sites sflow, r2_sites_check rdef); the same instruction pattern was executed at 0xe268d and 0xe5a2f. 2026-12-06"
+  },
+  {
+    "rva": "0xe268d",
+    "field": "disp",
+    "base": "0x2254c00",
+    "replaces": true,
+    "why": "movzx ecx, byte [rax + REG + 0x428370] in the AI state code of unit type 24 spearman (fn 0xe1970): REG holds the map object 0x2254c00 (lea REG, [rip -> 0x2254c00] on all paths), rax the unit's tile index (dword unit+0x640); the byte array is 0x267cf70 (BFS distance per tile written by 0x8a090, the same field as 0x3ac0e/0x8a194). The finder grouped the operand by its BASE register rax (unit pointers elsewhere in the function) and took the unit object 0x293f320 (A 0x2d67690): every big engine read another array here. Executed in the game's engine on Stranglehold (r2_sites compare2/f1run: the byte read is the byte of 0x267cf70 on every hit); static reaching definitions by two independent tools agree. 2026-12-06"
+  },
+  {
+    "rva": "0xe2713",
+    "field": "disp",
+    "base": "0x2254c00",
+    "replaces": true,
+    "why": "movzx ecx, byte [rax + REG + 0x428370] in the AI state code of unit type 24 spearman (fn 0xe1970): REG holds the map object 0x2254c00 (lea REG, [rip -> 0x2254c00] on all paths), rax the unit's tile index (dword unit+0x640); the byte array is 0x267cf70 (BFS distance per tile written by 0x8a090, the same field as 0x3ac0e/0x8a194). The finder grouped the operand by its BASE register rax (unit pointers elsewhere in the function) and took the unit object 0x293f320 (A 0x2d67690): every big engine read another array here. Static proof (reaching definitions over all paths, two independent tools: r2_sites sflow, r2_sites_check rdef); the same instruction pattern was executed at 0xe268d and 0xe5a2f. 2026-12-06"
+  },
+  {
+    "rva": "0xe3fad",
+    "field": "disp",
+    "base": "0x2254c00",
+    "replaces": true,
+    "why": "movzx ecx, byte [rax + REG + 0x428370] in the AI state code of unit type 25 pikeman (fn 0xe34f0): REG holds the map object 0x2254c00 (lea REG, [rip -> 0x2254c00] on all paths), rax the unit's tile index (dword unit+0x640); the byte array is 0x267cf70 (BFS distance per tile written by 0x8a090, the same field as 0x3ac0e/0x8a194). The finder grouped the operand by its BASE register rax (unit pointers elsewhere in the function) and took the unit object 0x293f320 (A 0x2d67690): every big engine read another array here. Static proof (reaching definitions over all paths, two independent tools: r2_sites sflow, r2_sites_check rdef); the same instruction pattern was executed at 0xe268d and 0xe5a2f. 2026-12-06"
+  },
+  {
+    "rva": "0xe4035",
+    "field": "disp",
+    "base": "0x2254c00",
+    "replaces": true,
+    "why": "movzx ecx, byte [rax + REG + 0x428370] in the AI state code of unit type 25 pikeman (fn 0xe34f0): REG holds the map object 0x2254c00 (lea REG, [rip -> 0x2254c00] on all paths), rax the unit's tile index (dword unit+0x640); the byte array is 0x267cf70 (BFS distance per tile written by 0x8a090, the same field as 0x3ac0e/0x8a194). The finder grouped the operand by its BASE register rax (unit pointers elsewhere in the function) and took the unit object 0x293f320 (A 0x2d67690): every big engine read another array here. Static proof (reaching definitions over all paths, two independent tools: r2_sites sflow, r2_sites_check rdef); the same instruction pattern was executed at 0xe268d and 0xe5a2f. 2026-12-06"
+  },
+  {
+    "rva": "0xe5a2f",
+    "field": "disp",
+    "base": "0x2254c00",
+    "replaces": true,
+    "why": "movzx ecx, byte [rax + REG + 0x428370] in the AI state code of unit type 26 maceman (fn 0xe4f10): REG holds the map object 0x2254c00 (lea REG, [rip -> 0x2254c00] on all paths), rax the unit's tile index (dword unit+0x640); the byte array is 0x267cf70 (BFS distance per tile written by 0x8a090, the same field as 0x3ac0e/0x8a194). The finder grouped the operand by its BASE register rax (unit pointers elsewhere in the function) and took the unit object 0x293f320 (A 0x2d67690): every big engine read another array here. Executed in the game's engine on Stranglehold (r2_sites compare2/f1run: the byte read is the byte of 0x267cf70 on every hit); static reaching definitions by two independent tools agree. 2026-12-06"
+  },
+  {
+    "rva": "0xe5ab7",
+    "field": "disp",
+    "base": "0x2254c00",
+    "replaces": true,
+    "why": "movzx ecx, byte [rax + REG + 0x428370] in the AI state code of unit type 26 maceman (fn 0xe4f10): REG holds the map object 0x2254c00 (lea REG, [rip -> 0x2254c00] on all paths), rax the unit's tile index (dword unit+0x640); the byte array is 0x267cf70 (BFS distance per tile written by 0x8a090, the same field as 0x3ac0e/0x8a194). The finder grouped the operand by its BASE register rax (unit pointers elsewhere in the function) and took the unit object 0x293f320 (A 0x2d67690): every big engine read another array here. Static proof (reaching definitions over all paths, two independent tools: r2_sites sflow, r2_sites_check rdef); the same instruction pattern was executed at 0xe268d and 0xe5a2f. 2026-12-06"
+  },
+  {
+    "rva": "0xe6fb9",
+    "field": "disp",
+    "base": "0x2254c00",
+    "replaces": true,
+    "why": "movzx ecx, byte [rax + REG + 0x428370] in the AI state code of unit type 27 swordsman (fn 0xe6860): REG holds the map object 0x2254c00 (lea REG, [rip -> 0x2254c00] on all paths), rax the unit's tile index (dword unit+0x640); the byte array is 0x267cf70 (BFS distance per tile written by 0x8a090, the same field as 0x3ac0e/0x8a194). The finder grouped the operand by its BASE register rax (unit pointers elsewhere in the function) and took the unit object 0x293f320 (A 0x2d67690): every big engine read another array here. Static proof (reaching definitions over all paths, two independent tools: r2_sites sflow, r2_sites_check rdef); the same instruction pattern was executed at 0xe268d and 0xe5a2f. 2026-12-06"
+  },
+  {
+    "rva": "0xe7041",
+    "field": "disp",
+    "base": "0x2254c00",
+    "replaces": true,
+    "why": "movzx ecx, byte [rax + REG + 0x428370] in the AI state code of unit type 27 swordsman (fn 0xe6860): REG holds the map object 0x2254c00 (lea REG, [rip -> 0x2254c00] on all paths), rax the unit's tile index (dword unit+0x640); the byte array is 0x267cf70 (BFS distance per tile written by 0x8a090, the same field as 0x3ac0e/0x8a194). The finder grouped the operand by its BASE register rax (unit pointers elsewhere in the function) and took the unit object 0x293f320 (A 0x2d67690): every big engine read another array here. Static proof (reaching definitions over all paths, two independent tools: r2_sites sflow, r2_sites_check rdef); the same instruction pattern was executed at 0xe268d and 0xe5a2f. 2026-12-06"
+  },
+  {
+    "rva": "0xdea91",
+    "field": "disp",
+    "base": "0x2254c00",
+    "replaces": true,
+    "why": "movzx ecx, byte ptr [rax + r15 + 0x428370] in the AI state code of unit type 22 archer (fn 0xddd80): r15 holds the map object 0x2254c00 (lea on all paths), the other register an index. The finder took the register for __ImageBase (abs-inferred) and wrote F(0x428370) into the field, an address in the new section: the instruction reads far outside the array (0x267cf70 = map + 0x428370) in every engine the patcher built, the 400 one included (there the address lies behind the image). Never executed in a test run: static proof only. 2026-12-06"
+  },
+  {
+    "rva": "0xdeb0b",
+    "field": "disp",
+    "base": "0x2254c00",
+    "replaces": true,
+    "why": "movzx ecx, byte ptr [rax + r15 + 0x428370] in the AI state code of unit type 22 archer (fn 0xddd80): r15 holds the map object 0x2254c00 (lea on all paths), the other register an index. The finder took the register for __ImageBase (abs-inferred) and wrote F(0x428370) into the field, an address in the new section: the instruction reads far outside the array (0x267cf70 = map + 0x428370) in every engine the patcher built, the 400 one included (there the address lies behind the image). Never executed in a test run: static proof only. 2026-12-06"
+  },
+  {
+    "rva": "0xe5289",
+    "field": "disp",
+    "base": "0x2254c00",
+    "replaces": true,
+    "why": "add byte ptr [rbp + rax*8 + 0x4634cf], 0xec in the AI state code of unit type 26 maceman (fn 0xe4f10): rbp holds the map object 0x2254c00 (lea on all paths), the other register an index. The finder took the register for __ImageBase (abs-inferred) and wrote F(0x4634cf) into the field, an address in the new section: the instruction writes far outside the array (0x26b80cf = map + 0x4634cf) in every engine the patcher built, the 400 one included (there the address lies behind the image). Never executed in a test run: static proof only. 2026-12-06"
+  },
+  {
+    "rva": "0xe52e8",
+    "field": "disp",
+    "base": "0x2254c00",
+    "replaces": true,
+    "why": "add byte ptr [rbp + rax*8 + 0x4634cf], 0xec in the AI state code of unit type 26 maceman (fn 0xe4f10): rbp holds the map object 0x2254c00 (lea on all paths), the other register an index. The finder took the register for __ImageBase (abs-inferred) and wrote F(0x4634cf) into the field, an address in the new section: the instruction writes far outside the array (0x26b80cf = map + 0x4634cf) in every engine the patcher built, the 400 one included (there the address lies behind the image). Never executed in a test run: static proof only. 2026-12-06"
+  }
+]

@@ -173,6 +173,11 @@ python memdiff.py ../test/SH_orig.dll ../test/SH_400.dll 40 <map>  # compare ori
 
 ## Not done yet / known limits
 
+- **Troops only move within about 400 x 400 tiles on a big map** (seen in play on a 1200 map, 2026-12-08): units
+  cannot be sent across the whole map. Not analysed yet; the first suspect is the block map of the point
+  "Computer-controlled troops" below (40 x 40 cells of 10 x 10 tiles, indexed as `X*40 + Y`).
+- **Performance drops on very big maps**, most at 1200 and with the camera far out, in spite of the measures of
+  `[Performance]`. `PerfLog = true` shows where the time goes.
 - Units stay at 3000 (animals included), big rocks at 2000.
 - **Computer-controlled troops on big maps.** The AI's block map (one cell per 10 x 10 tiles) is indexed as
   `X*40 + Y` at 73 places in 14 functions (Crusader: `X*80 + Y`), so cells alias as soon as the map has more

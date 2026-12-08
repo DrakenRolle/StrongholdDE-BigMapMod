@@ -19,9 +19,11 @@ here is a scaled-down overview: the original picture is **38,976 × 19,873 pixel
 
 ## Status
 
-This is an experimental hobby project. It works in the map editor and in single player games; multiplayer is untested
-with big maps. Please read [Known limits](#known-limits) before you build a big map that you care about, and keep
-backups of your maps and saved games.
+This is an experimental hobby project. Big maps can be built, saved, loaded and looked at in the map editor and in
+single player games, but they are **not fully playable yet**: troops only move within an area of about 400 × 400
+tiles, and the frame rate drops on very big maps. Multiplayer is untested with big maps. Please read
+[Known limits](#known-limits) before you build a big map that you care about, and keep backups of your maps and saved
+games.
 
 The game's own files are never modified. The mod only reads the original engine (`StrongholdDE.dll`) and lives in
 `BepInEx/patchers`, `BepInEx/plugins/BigMapMod`, `BepInEx/cache/BigMapMod` and `BepInEx/config/de.bigmapmod.cfg`.
@@ -208,6 +210,14 @@ copies of the game's own DLL and are deliberately not committed.
 
 ## Known limits
 
+- **Troops only move within about 400 × 400 tiles.** On a big map, units cannot be sent across the whole map: they
+  only move within an area of about 400 × 400 tiles, the size of the game's own largest map, however big the map is.
+  Seen in play on a 1200 map. The cause is not pinned down yet; the first suspect is the engine's block map for
+  troop movement, which is still indexed for 400 × 400 tiles (see "Computer-controlled troops" below). Not fixed yet.
+- **Performance drops on very big maps.** A 1200 × 1200 map has nine times the tiles of the game's largest map, and
+  the engine was not made for that. Even with the measures of [`[Performance]`](#performance) the frame rate drops
+  noticeably, most at 1200 and with the camera far out; smaller sizes are affected less. `PerfLog = true` writes
+  into `BepInEx/LogOutput.log` where the time goes.
 - **Multiplayer** is untested with big maps.
 - **Computer-controlled troops on big maps.** The AI's block map is indexed for 400 × 400 tiles at many places in the
   engine. In siege scenarios on maps of 800 and more, attacking archers and crossbowmen were seen standing at their
